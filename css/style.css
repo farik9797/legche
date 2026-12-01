@@ -1,0 +1,292 @@
+/* Тестовая вёрстка «Легче» по картинкам (до макета Figma). Картинки — вырезки из скриншотов, заменить на исходники. */
+:root{
+  --bg:#03171d;
+  --bg2:#022a31;
+  --card:#0a2a30;
+  --card2:#062328;
+  --line:rgba(120,220,200,.14);
+  --mint:#2fe3c4;
+  --mint2:#4be8c8;
+  --lime:#cdfa5e;
+  --lime2:#c6f75a;
+  --text:#fff;
+  --muted:rgba(255,255,255,.78);
+  --orange:#e96a2e;
+  --serif:'Libertinus Serif',Georgia,serif;
+  --sans:'Onest',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --hand:'Caveat',cursive;
+}
+@font-face{font-family:'Libertinus Serif';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/libertinus-yo.woff2) format('woff2');unicode-range:U+0401,U+0451}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.container{width:min(1124px,100% - 48px);margin:0 auto}
+.container--app{width:min(930px,100% - 48px)}
+.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+.mint{color:var(--mint)}
+.label{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:18px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.label::before{content:"";width:22px;height:2px;background:var(--mint)}
+.label--plain::before{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#0b1f12;font-weight:600;border-radius:999px;transition:background .2s,transform .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#dcff82}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:1.15em;height:1.15em;stroke-width:2.4}
+.logo{font:600 31px/1 var(--serif);display:inline-flex;align-items:flex-start;gap:0}
+.logo sup{font:500 14px/1 var(--sans);margin-left:2px;top:0}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-row img{width:42px;height:auto}
+
+/* ---------- шапка интенсива ---------- */
+.header{height:74px;display:flex;align-items:center}
+.header .container{display:flex;align-items:center;gap:110px}
+.nav{display:flex;gap:24px;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--mint)}
+.header .btn{margin-left:auto;height:50px;padding:0 24px;font-size:16px}
+
+/* ---------- первый экран интенсива ---------- */
+.ihero{padding:2px 0 30px}
+.ihero .container{display:grid;grid-template-columns:1fr 561px;gap:24px;align-items:start}
+.ihero__text{padding-top:32px}
+.ihero h1{font:700 70px/1.0 var(--sans);letter-spacing:-.025em;margin-top:12px;max-width:540px}
+.ihero__p{font-size:24.5px;line-height:1.36;margin-top:20px;max-width:520px}
+.ihero .btn{height:65px;padding:0 30px;font-size:20px;margin-top:26px}
+.feats{display:flex;gap:50px;margin-top:20px}
+.feat{display:flex;gap:22px;align-items:flex-start;font-size:21px;line-height:1.2}
+.feat svg{width:48px;height:48px;color:var(--lime);stroke-width:1.8;flex:none}
+.ihero__card{border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+/* ---------- программа ---------- */
+.program{background:linear-gradient(180deg,#022a31 0,#03252b 100%);padding:40px 0 30px;border-top:1px solid rgba(255,255,255,.03)}
+.h2{font-size:52px;line-height:1.02;margin-top:20px}
+.lead{font-size:23px;line-height:1.45;margin-top:12px;color:var(--muted)}
+.program .lead{color:#fff}
+.days{display:grid;gap:11px;margin-top:28px}
+.days__row{display:grid;gap:11px}
+.days__row:first-child{grid-template-columns:283fr 258fr 245fr 285fr}
+.days__row:last-child{grid-template-columns:331fr 319fr 436fr}
+.day{background:linear-gradient(180deg,#0c3036,#08262b);border:1px solid var(--line);border-radius:18px;padding:18px 18px;display:flex;gap:28px;align-items:flex-start;min-height:118px;font-size:19.5px;line-height:1.38}
+.days__row:last-child .day{min-height:108px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--mint2);color:#032c25;display:grid;place-items:center;font-weight:600;font-size:19px}
+
+/* ---------- бонус: приложение ---------- */
+.bonus{padding:40px 0 0}
+.bonus .container{display:grid;grid-template-columns:1fr 535px;gap:20px;align-items:end}
+.bonus__text{padding-bottom:62px;max-width:520px}
+.bonus .h2{font-size:55px;line-height:.93;margin-top:18px}
+.bonus .lead{color:#fff;font-size:24px;margin-top:14px}
+.bonus .btn{height:67px;padding:0 38px;font-size:21px;margin-top:16px}
+
+/* ---------- эксперт ---------- */
+.expert{display:grid;grid-template-columns:445px 1fr;gap:28px;background:linear-gradient(180deg,#0a3036,#062429);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.expert__photo img{width:100%;height:100%;object-fit:cover}
+.expert__body{padding:22px 30px 22px 0}
+.expert__name{font-size:44px;line-height:1.1;margin-top:10px}
+.expert__p{font-size:23px;line-height:1.45;margin-top:12px}
+.stats{display:flex;gap:10px;margin-top:20px}
+.stat{flex:0 0 190px;border:1.5px solid rgba(255,255,255,.22);border-radius:28px;text-align:center;padding:10px 8px;font-size:20px;line-height:1.2}
+.stat small{display:block;font-size:17px;color:var(--muted)}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--mint);text-decoration:underline;text-underline-offset:3px;font-size:16px;margin-top:20px}
+.more svg{width:16px;height:16px}
+.expert-wrap{padding:0 0 20px}
+
+/* ---------- цена ---------- */
+.price{margin-top:6px;background:linear-gradient(180deg,#082a30,#05232a);border-radius:28px;padding:28px 18px 38px;display:grid;grid-template-columns:490px 1fr;position:relative}
+.price__left{padding:0 28px 0 0;border-right:2px solid #d3e641;margin-right:0}
+.price__left h3{font-size:37px;line-height:1.1}
+.checks{margin-top:18px;display:grid;gap:9px;font-size:24px}
+.checks li{display:flex;gap:14px;align-items:center}
+.ck{flex:none;width:33px;height:33px;border-radius:50%;background:#8bd24a;display:grid;place-items:center;color:#0b2610}
+.ck svg{width:20px;height:20px;stroke-width:3.2}
+.price__right{padding:0 0 0 82px}
+.price__right h3{font:500 27px/1.2 var(--sans)}
+.price__sum{display:flex;align-items:center;gap:26px;margin-top:6px}
+.price__sum b{font:700 66px/1.1 var(--sans);color:var(--lime);letter-spacing:-.01em}
+.price__sum s{font-size:30px;color:rgba(255,255,255,.55)}
+.price .btn{height:80px;width:340px;font-size:24px;margin-top:2px}
+.hand{position:absolute;right:46px;top:52px;font:500 48px/1 var(--hand);color:#b6e65a;transform:rotate(-11deg);text-align:center}
+.hand::after{content:"";display:block;width:80px;height:30px;border-bottom:3px solid #b6e65a;border-radius:0 0 60% 40%;margin:-10px 0 0 -6px;transform:rotate(-8deg)}
+
+/* ---------- подвал ---------- */
+.footer{padding:48px 0 44px}
+.footer .container{display:flex;align-items:center;gap:60px}
+.footer__nav{display:flex;gap:32px;font-size:17px}
+.footer__nav a:hover{color:var(--mint)}
+.stores{margin-left:auto;display:flex;gap:12px}
+.stores img{height:50px;width:auto}
+
+/* ================= страница приложения ================= */
+.app-top{padding-top:22px}
+.ahero .container{display:grid;grid-template-columns:1fr 472px;gap:0;align-items:start}
+.ahero__text{padding-top:20px}
+.ahero h1{font-size:42px;line-height:1.08;margin-top:32px;max-width:420px}
+.ahero__p{font-size:20px;line-height:1.4;margin-top:20px;max-width:380px}
+.ahero .btn{height:70px;padding:0 33px;font-size:20px;margin-top:28px;border-radius:20px}
+.ahero__phone{margin-top:-20px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2px}
+.step{background:linear-gradient(180deg,#0d3036,#082a2f);border:1px solid var(--line);border-radius:18px;height:192px;padding:22px 26px 0 22px;overflow:hidden;position:relative}
+.step__head{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:19px;line-height:1.22}
+.step .num{width:38px;height:38px;font-size:18px}
+.step__phone{width:135px;margin:6px auto 0}
+.step__q{font-size:18px;margin-top:12px}
+.step__smiles{width:100%;margin-top:10px}
+.step__when{display:flex;justify-content:space-between;font-size:15px;margin-top:10px;color:#e6ece9}
+.step__chat{display:flex;gap:18px;align-items:flex-start;margin-top:24px;padding-left:20px}
+.step__chat img{width:47px;flex:none}
+.bubble{background:rgba(255,255,255,.08);border-radius:14px;padding:9px 16px;font-size:18px;line-height:1.3}
+.dots{display:flex;gap:7px;margin:18px 0 0 106px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.75)}
+
+.author{margin-top:30px;display:grid;grid-template-columns:350px 1fr;gap:42px;background:linear-gradient(180deg,#0a2e34,#06222a);border-radius:26px;overflow:hidden}
+.author .expert__body{padding:26px 40px 26px 0}
+.author .label{font-size:15px}
+.author .expert__name{font-size:40px;margin-top:10px}
+.author .expert__p{font-size:20px}
+.author .stat{flex:1 1 0}
+.author .stat{font-size:19px}
+.author .stat small{font-size:15px}
+.author .more{font-size:14px}
+
+.diary{margin-top:28px;display:grid;grid-template-columns:1fr 490px;align-items:start}
+.pill{display:inline-block;background:var(--lime);color:#14300a;border-radius:999px;padding:5px 18px;font-weight:600;font-size:17px;margin-top:20px}
+.diary h2{font-size:42px;line-height:1.05;margin-top:12px}
+.diary .lead{color:#fff;font-size:19px;line-height:1.3;margin-top:4px}
+.days-log{margin-top:16px;display:grid;gap:6px}
+.log{display:grid;grid-template-columns:72px 1fr auto;gap:28px;align-items:center;padding-left:2px}
+.log img{width:72px;height:72px;border-radius:50%}
+.log b{display:block;font-size:19px;font-weight:600}
+.log span{display:block;font-size:15px;line-height:1.3;color:#e8eeeb}
+.tag{min-width:44px;height:28px;border-radius:9px;background:#e8682b;color:#fff;font-size:14px;display:grid;place-items:center;padding:0 7px;margin-right:30px}
+.tag--ok{width:32px;min-width:0;height:32px;border-radius:50%;background:#b7ec53;color:#163008}
+.tag--ok svg{width:18px;height:18px;stroke-width:3.2}
+.diary__phone{margin-top:6px}
+
+.trio{display:grid;grid-template-columns:307fr 310fr 309fr;gap:16px;margin-top:6px}
+.tcard{background:linear-gradient(180deg,#0c2f35,#08282e);border-radius:20px;padding:20px 14px;min-height:225px}
+.tcard h3{font-size:33px;line-height:1}
+.tcard p{font-size:17px;line-height:1.3;margin-top:16px}
+.qlist{display:grid;gap:14px;padding:6px 8px}
+.qlist li{display:flex;gap:18px;align-items:center;font-size:15px;line-height:1.3}
+.qlist .ck{width:34px;height:34px;background:#2fd6a6;color:#05302a}
+.obs h3{font:600 24px/1.2 var(--sans);padding-left:18px}
+.chips{display:flex;gap:9px;margin:16px 0 0 30px}
+.chip{border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:4px 10px;font-size:14px}
+.chip--on{background:rgba(205,250,94,.18);border-color:transparent;color:var(--lime)}
+.chart{display:block;width:100%;height:auto;margin-top:14px}
+
+.band{background:var(--lime);color:#14251a;margin-top:16px}
+.band .container{display:grid;grid-template-columns:270px 290px 1fr;height:222px;align-items:center;width:min(1060px,100% - 48px)}
+.band h2{font-size:31px;line-height:1.15}
+.band__sum{display:inline-block;margin-top:22px;border:2.5px solid #14251a;border-radius:20px;padding:6px 18px;font:700 44px/1.1 var(--sans)}
+.band ul{display:grid;gap:10px;font-size:16px;line-height:1.25}
+.band li{display:flex;gap:10px}
+.band li svg{width:18px;height:18px;flex:none;stroke-width:2.8;margin-top:1px}
+.band__phone{align-self:end;width:335px;justify-self:end}
+
+.guide{margin-top:18px;display:grid;grid-template-columns:330px 1fr;gap:56px;background:#071a20;border-radius:20px;overflow:hidden;align-items:center}
+.guide img{width:100%;height:240px;object-fit:cover;object-position:left top}
+.guide h2{font-size:31px;line-height:1.1}
+.guide p{font-size:17px;line-height:1.35;margin-top:12px;max-width:340px}
+.guide .btn{height:39px;padding:0 21px;font-size:16px;margin-top:16px}
+
+.footer--app{padding:54px 0 66px}
+.footer--app .container{width:min(1040px,100% - 48px);gap:60px}
+.footer--app .footer__nav{font-size:15px;gap:30px}
+.footer--app .stores img{height:44px}
+
+/* ---------- адаптив (макетов нет: планшет 761–1100, телефон ≤760) ---------- */
+@media (max-width:1100px){
+  .header .container{gap:40px}
+  .ihero .container,.bonus .container,.ahero .container,.diary{grid-template-columns:minmax(0,1fr)}
+  .ihero__card,.bonus__phone,.ahero__phone,.diary__phone{max-width:560px;width:100%;margin:0 auto}
+  .ihero__card{margin-top:10px}
+  .bonus__text{padding-bottom:30px;max-width:none}
+  .ahero__phone{margin-top:20px}
+  /* края вырезок телефонов растворяются в фоне */
+  .bonus__phone img,.ahero__phone img,.diary__phone img{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%);
+    mask-composite:intersect}
+  .days__row:first-child,.days__row:last-child{grid-template-columns:1fr 1fr}
+  .day{min-height:0;gap:20px;font-size:18px}
+  .days__row:last-child .day{min-height:0}
+  .days__row:last-child .day:last-child{grid-column:1/-1}
+  .expert,.author{grid-template-columns:300px 1fr;gap:28px}
+  .expert__body,.author .expert__body{padding:24px 24px 24px 0}
+  .expert__name,.author .expert__name{font-size:36px}
+  .expert__p,.author .expert__p{font-size:19px}
+  .stat{flex:1 1 0;font-size:18px}
+  .stat small{font-size:14px}
+  .price{grid-template-columns:1fr 1fr;gap:28px;padding:28px 28px 34px}
+  .price__left{padding:0 28px 0 0}
+  .price__left h3{font-size:32px}
+  .checks{font-size:20px}
+  .price__right{padding:0}
+  .price__right h3{font-size:22px}
+  .price__sum b{font-size:54px}
+  .price__sum s{font-size:24px}
+  .price .btn{width:100%;height:68px;font-size:21px}
+  .hand{top:auto;bottom:-18px;right:24px;font-size:38px}
+  .steps{gap:12px}
+  .step{padding:18px 16px 0}
+  .step__head{font-size:17px;gap:10px}
+  .step__q{font-size:16px}
+  .step__when{font-size:13px}
+  .step__chat{padding-left:0;gap:12px}
+  .bubble{font-size:16px}
+  .dots{margin-left:60px}
+  .trio{grid-template-columns:1fr 1fr}
+  .tcard:first-child{grid-column:1/-1;min-height:0}
+  .tcard:first-child h3 br{display:none}
+  .tcard{min-height:0}
+  .band .container{grid-template-columns:1fr 1fr;height:auto;gap:12px 28px;padding:30px 0 0}
+  .band__phone{grid-column:1/-1;width:300px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 10%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 10%);
+    mask-composite:intersect}
+  .days-log{max-width:520px}
+  .guide{grid-template-columns:260px 1fr;gap:32px}
+  .guide img{height:220px}
+  .guide>div{padding:24px 24px 24px 0}
+  .footer .container{flex-wrap:wrap;gap:24px 40px}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .ihero h1{font-size:44px}
+  .ihero .btn{height:58px;padding:0 22px;font-size:18px;max-width:100%}
+  .h2,.bonus .h2{font-size:36px}
+  .ihero__p,.lead,.bonus .lead{font-size:19px}
+  .days__row:first-child,.days__row:last-child{grid-template-columns:1fr}
+  .feats{gap:20px;flex-wrap:wrap}
+  .expert,.author{grid-template-columns:1fr;gap:0}
+  .expert__photo{max-height:340px;overflow:hidden}
+  .expert__photo img{object-position:50% 20%}
+  .expert__body,.author .expert__body{padding:20px 20px 24px}
+  .expert__name,.author .expert__name{font-size:32px}
+  .stat,.author .stat{flex:1 1 0;padding:8px 4px;font-size:17px}
+  .stat small{font-size:13px}
+  .price{grid-template-columns:1fr;padding:24px 20px 30px}
+  .price__left{border-right:0;padding:0}
+  .price__sum b{font-size:50px}
+  .hand{position:static;margin-top:20px;transform:rotate(-6deg)}
+  .ahero h1{font-size:34px}
+  .steps,.trio{grid-template-columns:1fr}
+  .step{height:auto;padding-bottom:18px}
+  .step:first-child{padding-bottom:0}
+  .step__smiles{max-width:320px}
+  .step__chat{padding-left:20px}
+  .band .container{grid-template-columns:1fr}
+  .band__phone{width:280px}
+  .guide{grid-template-columns:1fr;gap:0}
+  .guide img{height:200px;object-position:30% 30%}
+  .guide>div{padding:22px 20px 26px}
+  .footer__nav{flex-wrap:wrap;gap:16px}
+  .stores{margin-left:0}
+}
+.logo--sans{font:700 31px/1 var(--sans);letter-spacing:-.02em}
