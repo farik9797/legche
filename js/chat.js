@@ -1,0 +1,291 @@
+/* Мини-чат «Помощник Евгения»: 5 готовых сценариев, без ИИ и без сервера.
+   Тексты ответов — в SCENARIOS. Ссылка «Перейти к оплате» — window.LEGCHE_CHAT.payUrl
+   (по умолчанию #price на странице интенсива). */
+(function () {
+  'use strict';
+
+  var CFG = window.LEGCHE_CHAT || {};
+  var onIntensive = !!document.getElementById('price');
+  var PAY_URL = CFG.payUrl || (onIntensive ? '#price' : 'index.html#price');
+  var AVATAR = CFG.avatar || 'img/author.png';
+
+  var GREETING = 'Здравствуйте! 👋<br>Я помогу разобраться, как уменьшить вздутие за неделю и что вы получите за 990 ₽.';
+  var ASK = 'Что вас интересует?';
+  var FALLBACK = 'Пока я отвечаю на частые вопросы. Выберите, что вас интересует:';
+
+  var SCENARIOS = [
+    {
+      id: 'fit',
+      q: 'Подойдёт ли мне интенсив?',
+      a: [
+        'Интенсив подойдёт, если вы:<ul><li>замечаете вздутие после еды;</li><li>хотите разобраться в причинах;</li><li>стремитесь улучшить питание, а не исключать всё подряд.</li></ul>',
+        'За 7 дней вы получите практические инструменты и понятный план действий.'
+      ],
+      more: { label: 'Узнать больше о программе', go: 'program' }
+    },
+    {
+      id: 'program',
+      q: 'Что входит в программу?',
+      a: [
+        'Программа на 7 дней, у каждого дня своя тема:<ol><li>Что происходит с пищеварением и почему вздувает</li><li>Как найти и исключить триггеры</li><li>Продукты-провокаторы и FODMAP</li><li>Как составить комфортное меню</li><li>Практика: анализ своего рациона</li><li>План питания на неделю</li><li>Ответы на вопросы от Евгения</li></ol>',
+        'Внутри 3 урока, вебинар с Евгением, практика и ответы на вопросы. Бонусом месяц в приложении «Легче» без лимитов и FODMAP-методичка на 92 страницы.'
+      ],
+      more: { label: 'Как работает приложение?', go: 'app' }
+    },
+    {
+      id: 'app',
+      q: 'Как работает приложение?',
+      a: [
+        'В «Легче» всего три шага:<ol><li>Сфотографируйте еду.</li><li>Отметьте самочувствие и через сколько стало хуже.</li><li>Спросите ИИ-помощника, что могло вызвать дискомфорт.</li></ol>',
+        'Приложение ведёт дневник, сравнивает дни и подсказывает закономерности. Месяц без лимитов входит в участие за 990 ₽.'
+      ],
+      more: { label: 'Нужно ли соблюдать диету?', go: 'diet' }
+    },
+    {
+      id: 'diet',
+      q: 'Нужно ли соблюдать диету?',
+      a: [
+        'Строгая диета не нужна.',
+        'На интенсиве вы найдёте продукты, после которых вздувает именно вас, и соберёте комфортное меню на неделю.'
+      ],
+      more: { label: 'Кто такой Евгений Афанасьев?', go: 'expert' }
+    },
+    {
+      id: 'expert',
+      q: 'Кто такой Евгений Афанасьев?',
+      a: [
+        'Евгений Афанасьев — практикующий клинический и интегративный нутрициолог с научным подходом, лектор и эксперт по здоровью.',
+        '7 лет практики, 25+ лет опыта и больше 1 000 консультаций.'
+      ],
+      more: { label: 'Подробнее об эксперте', href: 'https://aevgeniy.ru/' }
+    }
+  ];
+
+  function byId(id) { for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) return SCENARIOS[i]; }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function icons() { if (window.lucide) window.lucide.createIcons(); }
+  function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- разметка ---------- */
+  var launcher = el('button', 'lc-launch');
+  launcher.type = 'button';
+  launcher.setAttribute('aria-haspopup', 'dialog');
+  launcher.innerHTML = '<span class="lc-ava"><img src="' + AVATAR + '" alt=""><i class="lc-dot"></i></span><span class="lc-launch__t">Задать вопрос</span>';
+
+  var box = el('section', 'lc');
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Помощник Евгения');
+  box.hidden = true;
+  box.innerHTML =
+    '<header class="lc-head">' +
+      '<span class="lc-ava lc-ava--lg"><img src="' + AVATAR + '" alt=""></span>' +
+      '<div class="lc-head__t"><b>Помощник Евгения</b><span><i class="lc-dot lc-dot--inline"></i>Онлайн</span></div>' +
+      '<button type="button" class="lc-ico" data-act="min" aria-label="Свернуть чат"><i data-lucide="minus"></i></button>' +
+      '<button type="button" class="lc-ico" data-act="close" aria-label="Закрыть чат"><i data-lucide="x"></i></button>' +
+    '</header>' +
+    '<div class="lc-log" aria-live="polite"></div>' +
+    '<form class="lc-form" autocomplete="off">' +
+      '<input class="lc-input" type="text" maxlength="300" placeholder="Написать сообщение..." aria-label="Сообщение">' +
+      '<button type="button" class="lc-ico lc-emoji" aria-label="Вставить смайлик"><i data-lucide="smile"></i></button>' +
+      '<button type="submit" class="lc-send" aria-label="Отправить"><i data-lucide="send"></i></button>' +
+    '</form>';
+
+  document.body.appendChild(launcher);
+  document.body.appendChild(box);
+  icons();
+
+  var log = box.querySelector('.lc-log');
+  var form = box.querySelector('.lc-form');
+  var input = box.querySelector('.lc-input');
+  var started = false;
+  var queue = Promise.resolve();
+
+  /* ---------- сообщения ---------- */
+  function scroll() { log.scrollTop = log.scrollHeight; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+
+  function bot(html, withTime) {
+    var b = el('div', 'lc-msg lc-msg--bot', html);
+    if (withTime) b.appendChild(el('time', 'lc-time', now()));
+    log.appendChild(b); scroll();
+    return b;
+  }
+  function user(text) {
+    queue = queue.then(function () {
+      var b = el('div', 'lc-msg lc-msg--me');
+      b.textContent = text;
+      log.appendChild(b); scroll();
+    });
+  }
+  function typing() {
+    var t = el('div', 'lc-msg lc-msg--bot lc-typing', '<i></i><i></i><i></i>');
+    t.setAttribute('aria-label', 'Помощник печатает');
+    log.appendChild(t); scroll();
+    return t;
+  }
+  /* выводит реплики бота по очереди с индикатором набора */
+  function say(list, withTime) {
+    queue = queue.then(function () {
+      var p = Promise.resolve();
+      list.forEach(function (html, i) {
+        p = p.then(function () {
+          var t = typing();
+          return wait(550 + Math.min(html.length, 200) * 3).then(function () {
+            t.remove(); bot(html, withTime && i === 0);
+          });
+        });
+      });
+      return p;
+    });
+    return queue;
+  }
+  function addNode(node) { queue = queue.then(function () { log.appendChild(node); icons(); scroll(); }); return queue; }
+
+  function disableOld() {
+    log.querySelectorAll('.lc-opts:not(.is-used), .lc-cta:not(.is-used)').forEach(function (n) { n.classList.add('is-used'); });
+  }
+
+  function options() {
+    var w = el('div', 'lc-opts');
+    SCENARIOS.forEach(function (s) {
+      var b = el('button', 'lc-opt', '<span>' + s.q + '</span><i data-lucide="chevron-right"></i>');
+      b.type = 'button';
+      b.dataset.go = s.id;
+      w.appendChild(b);
+    });
+    return w;
+  }
+
+  function cta(s) {
+    var w = el('div', 'lc-cta');
+    var yes = el('button', 'lc-btn lc-btn--lime', 'Да, участвую за 990 ₽ <i data-lucide="arrow-right"></i>');
+    yes.type = 'button'; yes.dataset.act = 'buy';
+    w.appendChild(yes);
+    var more;
+    if (s.more.href) {
+      more = el('a', 'lc-btn lc-btn--line', s.more.label + ' <i data-lucide="arrow-up-right"></i>');
+      more.href = s.more.href; more.target = '_blank'; more.rel = 'noopener';
+    } else {
+      more = el('button', 'lc-btn lc-btn--line', s.more.label);
+      more.type = 'button'; more.dataset.go = s.more.go;
+    }
+    w.appendChild(more);
+    var back = el('button', 'lc-link', 'Другие вопросы');
+    back.type = 'button'; back.dataset.act = 'list';
+    w.appendChild(back);
+    return w;
+  }
+
+  function start() {
+    started = true;
+    say([GREETING], true);
+    say([ASK]);
+    addNode(options());
+  }
+
+  function run(id) {
+    var s = byId(id);
+    if (!s) return;
+    disableOld();
+    user(s.q);
+    say(s.a, true);
+    say(['Хотите участвовать?']);
+    addNode(cta(s));
+  }
+
+  function showList(text) {
+    disableOld();
+    say([text || ASK]);
+    addNode(options());
+  }
+
+  /* ---------- финальный экран ---------- */
+  var final = el('div', 'lc-final');
+  final.hidden = true;
+  final.innerHTML =
+    '<span class="lc-final__ok"><i data-lucide="check"></i></span>' +
+    '<h3>Отлично!</h3>' +
+    '<p>Вы на шаг ближе к комфортной жизни без вздутия!</p>' +
+    '<div class="lc-final__price">Участие в интенсиве<b>всего за <em>990 ₽</em></b></div>' +
+    '<a class="lc-btn lc-btn--lime lc-btn--lg" href="' + PAY_URL + '" data-act="pay">Перейти к оплате <i data-lucide="arrow-right"></i></a>' +
+    '<button type="button" class="lc-link" data-act="back">Вернуться к вопросам</button>';
+  box.insertBefore(final, form);
+  icons();
+
+  function showFinal(on) {
+    final.hidden = !on;
+    log.hidden = on;
+    form.hidden = on;
+    if (on) final.querySelector('.lc-btn').focus();
+    else { input.focus(); scroll(); }
+  }
+
+  /* ---------- открыть / закрыть ---------- */
+  function open() {
+    box.hidden = false;
+    launcher.hidden = true;
+    document.documentElement.classList.add('lc-open');
+    if (!started) start();
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+    setTimeout(function () { (final.hidden ? input : final.querySelector('.lc-btn')).focus({ preventScroll: true }); }, 50);
+  }
+  function hide(reset) {
+    box.classList.remove('is-in');
+    box.hidden = true;
+    launcher.hidden = false;
+    document.documentElement.classList.remove('lc-open');
+    if (reset) { log.innerHTML = ''; queue = Promise.resolve(); started = false; showFinal(false); }
+    launcher.focus({ preventScroll: true });
+  }
+
+  launcher.addEventListener('click', open);
+
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-act]');
+    if (!t || t.closest('.is-used')) return;
+    if (t.dataset.go) return run(t.dataset.go);
+    switch (t.dataset.act) {
+      case 'min': hide(false); break;
+      case 'close': hide(true); break;
+      case 'buy': disableOld(); showFinal(true); break;
+      case 'back': showFinal(false); showList(); break;
+      case 'list': showList(); break;
+      case 'pay':
+        /* якорь на этой же странице — закрываем чат, чтобы был виден блок цены */
+        if (PAY_URL.charAt(0) === '#') hide(false);
+        break;
+    }
+  });
+
+  box.querySelector('.lc-emoji').addEventListener('click', function () {
+    input.value += (input.value && !/\s$/.test(input.value) ? ' ' : '') + '🙂';
+    input.focus();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    var key = text.toLowerCase().replace(/\s+/g, ' ').replace(/[?!.]+$/, '');
+    var hit = SCENARIOS.filter(function (s) { return s.q.toLowerCase().replace(/\?$/, '') === key; })[0];
+    if (hit) return run(hit.id);
+    disableOld();
+    user(text);
+    showList(FALLBACK);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !box.hidden) hide(false);
+  });
+
+  /* любая ссылка/кнопка с data-chat открывает чат (можно повесить на кнопки страницы) */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-chat]');
+    if (!t) return;
+    e.preventDefault();
+    open();
+    if (t.dataset.chat && byId(t.dataset.chat)) run(t.dataset.chat);
+  });
+})();
