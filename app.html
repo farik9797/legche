@@ -7,142 +7,173 @@
 <title>Приложение «Легче» — ИИ-помощник по питанию</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:wght@600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
 <link rel="stylesheet" href="css/chat.css?v=2">
 </head>
-<body>
+<body class="page-app">
 
-<section class="ahero app-top">
-  <div class="container container--app">
-    <div class="ahero__text">
-      <a class="logo" href="index.html">Легче<sup>°</sup></a>
-      <h1 class="serif">Почему после еды становится тяжело? <span class="mint">Спросите у своего ИИ-помощника</span></h1>
-      <p class="ahero__p">Фото еды, отметка самочувствия и&nbsp;вопросы к&nbsp;личному диетологу — в&nbsp;одном приложении «Легче»</p>
-      <a class="btn" href="index.html#price">Начать за 990 ₽ <i data-lucide="arrow-right"></i></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 35 35"><path d="M5.814 17.444H29.074M18.898 27.62L29.074 17.444L18.898 7.269" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 35 35"><path d="M27.4 27.4L17.445 17.445M17.445 17.445L7.49 7.49M17.445 17.445L27.4 7.49M17.445 17.445L7.49 27.4" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 46 46"><path d="M7.906 35.218H38.094M7.906 23.718H38.094M7.906 12.218H38.094" fill="none" stroke="currentColor" stroke-width="3.472" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 38 38"><circle cx="18.55" cy="18.55" r="18.55" fill="#00F6CE"/><path d="M10.141 18.405L16.34 23.915L26.672 12.895" fill="none" stroke="#031E24" stroke-width="3.808" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check-o" viewBox="0 0 38 38"><rect x="1" y="1" width="35.1" height="35.1" rx="17.55" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.141 18.405L16.34 23.915L26.672 12.895" fill="none" stroke="currentColor" stroke-width="3.808" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+<section class="ahero wrap">
+  <div class="ahero__text">
+    <div class="ahero__top">
+      <a class="ahero__back" href="index.html" aria-label="Назад к интенсиву"><img src="img/f/ico/back.svg" width="64" height="64" alt=""></a>
+      <a class="logo" href="index.html" aria-label="Легче — к интенсиву">Легче<i></i></a>
     </div>
-    <div class="ahero__phone"><img src="img/phone-hero.png" width="680" height="724" alt="Приложение «Легче»: фото блюда и ответ ИИ-помощника"></div>
+    <h1 class="h1 ahero__title">Почему после еды становится тяжело? <em>Спросите у своего ИИ-помощника</em></h1>
+    <p class="lead">Фото еды, отметка самочувствия и вопросы к личному диетологу — в одном приложении «Легче»</p>
+    <a class="btn btn--adapt" href="index.html#price">Начать за 990 ₽ <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="ahero__img">
+    <img class="ahero__phone" src="img/f/app-hero-phone.webp" width="1078" height="1335" alt="Экран приложения «Легче»: фото кето-боула и ответ ИИ-помощника">
+    <img class="splash ahero__s" src="img/f/ico/splash4.svg" width="52" height="63" alt="">
   </div>
 </section>
 
-<div class="container container--app">
-  <div class="steps">
-    <div class="step">
-      <div class="step__head"><span class="num">1</span><span>Сфотографируйте еду</span></div>
-      <img class="step__phone" src="img/step1.png" width="196" height="172" alt="">
+<section class="howto wrap" aria-label="Как это работает">
+  <article class="card hstep">
+    <h2 class="hstep__t"><b class="num">1</b>Сфотографируйте еду</h2>
+    <div class="hstep__slot hstep__slot--photo">
+      <img class="hstep__bg" src="img/f/step-photo-bg.webp" width="882" height="689" alt="" loading="lazy">
+      <img class="hstep__photo" src="img/f/step-photo.webp" width="600" height="439" alt="Фото обеда на экране телефона" loading="lazy">
     </div>
-    <div class="step">
-      <div class="step__head"><span class="num">2</span><span>Отметьте самочувствие</span></div>
-      <div class="step__q">Ваше состояние?</div>
-      <img class="step__smiles" src="img/smiles.png" width="350" height="52" alt="">
-      <div class="step__when"><span>Через сколько?</span><span>1–2 ч</span><span>3–6 ч</span></div>
+  </article>
+  <article class="card hstep">
+    <h2 class="hstep__t"><b class="num">2</b>Отметьте самочувствие</h2>
+    <div class="hstep__slot hstep__slot--feel">
+      <p class="feel"><span>Ваше состояние?</span><span class="feel__smiles"><img src="img/f/ico/smile1.svg" width="56" height="56" alt="Хорошо"><img src="img/f/ico/smile2.svg" width="56" height="56" alt="Нормально"><img src="img/f/ico/smile3.svg" width="56" height="56" alt="Плохо"></span></p>
+      <p class="feel"><span>Через сколько?</span><span class="feel__chips"><i>1-2 ч</i><i>3-6 ч</i></span></p>
     </div>
-    <div class="step">
-      <div class="step__head"><span class="num">3</span><span>Спросите ИИ-помощника</span></div>
-      <div class="step__chat"><img src="img/chat-ico.png" width="68" height="68" alt=""><div class="bubble">Почему у&nbsp;меня вздутие?</div></div>
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </article>
+  <article class="card hstep">
+    <h2 class="hstep__t"><b class="num">3</b>Спросите ИИ-помощника</h2>
+    <div class="hstep__slot hstep__slot--ask">
+      <p class="ask"><img src="img/f/ico/ai-avatar.svg" width="55" height="54" alt=""><span>Почему у меня вздутие?</span></p>
+      <img class="ask__typing" src="img/f/ico/typing.svg" width="59" height="26" alt="ИИ-помощник печатает ответ">
     </div>
-  </div>
+  </article>
+</section>
 
-  <div class="author">
-    <div class="expert__photo"><img src="img/author.png" width="504" height="500" alt="Евгений Афанасьев"></div>
-    <div class="expert__body">
-      <div class="label label--plain">Автор приложения</div>
-      <h2 class="expert__name serif">Евгений Афанасьев</h2>
-      <p class="expert__p">Практикующий клинический и интегративный нутрициолог с научным подходом, лектор и&nbsp;эксперт по&nbsp;здоровью.</p>
-      <div class="stats">
-        <div class="stat">7 лет<small>практики</small></div>
-        <div class="stat">25+ лет<small>опыта</small></div>
-        <div class="stat">1 000+<small>консультаций</small></div>
-      </div>
-      <a class="more" href="https://aevgeniy.ru/">Подробнее об эксперте и его программах <i data-lucide="arrow-up-right"></i></a>
-    </div>
-  </div>
-
-  <div class="diary">
-    <div>
-      <span class="pill">Учебный пример</span>
-      <h2 class="serif">Ваш дневник<br>в одном месте</h2>
-      <p class="lead">Сравнивайте дни,<br>находите закономерности<br>и получайте подсказки</p>
-      <ul class="days-log">
-        <li class="log"><img src="img/food1.png" width="104" height="100" alt=""><div><b>Понедельник</b><span>Чечевичный суп и хлеб</span><span>2 ч — вздутие</span></div><span class="tag">6/10</span></li>
-        <li class="log"><img src="img/food2.png" width="104" height="100" alt=""><div><b>Среда</b><span>Куриный суп и хлеб</span><span>Всё хорошо</span></div><span class="tag tag--ok"><i data-lucide="check"></i></span></li>
-        <li class="log"><img src="img/food3.png" width="104" height="100" alt=""><div><b>Пятница</b><span>Чечевичный суп без хлеба</span><span>2 ч — вздутие</span></div><span class="tag">6/10</span></li>
+<section class="author-wrap wrap">
+  <div class="author box">
+    <div class="author__img"><img src="img/f/author.webp" width="1622" height="1144" alt="Евгений Афанасьев" loading="lazy"></div>
+    <div class="author__text">
+      <p class="label">Автор приложения</p>
+      <h2 class="h2">Евгений Афанасьев</h2>
+      <p class="lead author__lead">Практикующий клинический и интегративный нутрициолог с научным подходом, лектор и эксперт по здоровью.</p>
+      <ul class="stats">
+        <li class="pill stat"><b>7 лет</b>практики</li>
+        <li class="pill stat"><b>25 лет</b>опыта</li>
+        <li class="pill stat"><b>1000 +</b>консультаций</li>
       </ul>
     </div>
-    <div class="diary__phone"><img src="img/phone2.png" width="704" height="676" alt="Чат: сравнение обедов за неделю"></div>
   </div>
+</section>
 
-  <div class="trio">
-    <div class="tcard">
-      <h3 class="serif">Ваш личный диетолог — всегда под рукой</h3>
-      <p>Задавайте вопросы, получайте анализ и&nbsp;следите за&nbsp;наблюдениями</p>
-    </div>
-    <div class="tcard">
-      <ul class="qlist">
-        <li><span class="ck"><i data-lucide="check"></i></span>Почему вчера могло раздуть живот?</li>
-        <li><span class="ck"><i data-lucide="check"></i></span>Что обеденного дня с запором?</li>
-        <li><span class="ck"><i data-lucide="check"></i></span>Что я ела перед эпизодом жидкого стула?</li>
-        <li><span class="ck"><i data-lucide="check"></i></span>Что съесть завтра с учётом моих записей?</li>
-      </ul>
-    </div>
-    <div class="tcard obs">
-      <h3>Наблюдения</h3>
-      <div class="chips"><span class="chip chip--on">7 дней</span><span class="chip">30 дней</span><span class="chip">90 дней</span></div>
-      <svg class="chart" viewBox="0 0 280 100" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fe3c4" stop-opacity=".35"/><stop offset="1" stop-color="#2fe3c4" stop-opacity="0"/></linearGradient></defs>
-        <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="25" x2="280" y2="25"/><line x1="0" y1="50" x2="280" y2="50"/><line x1="0" y1="75" x2="280" y2="75"/></g>
-        <polygon fill="url(#g)" points="8,78 50,62 92,66 134,56 176,63 218,52 268,36 268,100 8,100"/>
-        <polyline fill="none" stroke="#2fe3c4" stroke-width="2.5" points="8,78 50,62 92,66 134,56 176,63 218,52 268,36"/>
-        <g fill="#2fe3c4"><circle cx="8" cy="78" r="5"/><circle cx="50" cy="62" r="5"/><circle cx="92" cy="66" r="5"/><circle cx="134" cy="56" r="5"/><circle cx="176" cy="63" r="5"/><circle cx="218" cy="52" r="5"/><circle cx="268" cy="36" r="5"/></g>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<section class="band">
-  <div class="container">
-    <div>
-      <h2 class="serif">Что входит<br>за 990 ₽</h2>
-      <div class="band__sum">990 ₽</div>
-    </div>
-    <ul>
-      <li><i data-lucide="check"></i><span>Месяц в приложении без лимитов на распознавание еды по фото и вопросы ИИ</span></li>
-      <li><i data-lucide="check"></i><span>7 дней практики</span></li>
-      <li><i data-lucide="check"></i><span>4 урока</span></li>
-      <li><i data-lucide="check"></i><span>FODMAP-методичка на 92 страницы</span></li>
+<section class="diary wrap">
+  <div class="diary__text">
+    <p class="diary__tag">Учебный пример</p>
+    <h2 class="h2">Ваш дневник<br>в одном месте</h2>
+    <p class="lead diary__lead">Сравнивайте дни, находите закономерности и получайте подсказки</p>
+    <ul class="days">
+      <li class="day"><img class="day__img" src="img/f/food-lentil.webp" width="260" height="260" alt="" loading="lazy"><p><b>Понедельник</b>Чечевичный суп и хлеб<br>2 ч — вздутие</p><i class="day__mark">6/10</i></li>
+      <li class="day"><img class="day__img" src="img/f/food-chicken.webp" width="260" height="260" alt="" loading="lazy"><p><b>Среда</b>Куриный суп и хлеб<br>Всё хорошо</p><svg class="day__ok"><use href="#i-check"/></svg></li>
+      <li class="day"><img class="day__img" src="img/f/food-lentil.webp" width="260" height="260" alt="" loading="lazy"><p><b>Пятница</b>Чечевичный суп без хлеба<br>2 ч — вздутие</p><i class="day__mark">6/10</i></li>
     </ul>
-    <img class="band__phone" src="img/phone3.png" width="480" height="320" alt="">
+  </div>
+  <div class="diary__img">
+    <img class="diary__phone" src="img/f/diary-phone.webp" width="1376" height="1342" alt="Ответ ИИ-помощника в дневнике: чечевичный суп повторяется в днях с дискомфортом" loading="lazy">
+    <img class="diary__phone-t" src="img/f/diary-phone-t.webp" width="1599" height="1980" alt="" loading="lazy">
   </div>
 </section>
 
-<div class="container container--app">
-  <div class="guide">
-    <img src="img/book.png" width="410" height="344" alt="FODMAP-методичка">
-    <div>
-      <h2 class="serif">Методичка<br>для легкого старта</h2>
-      <p>Скачайте подробный гид по FODMAP, чтобы быстрее разобраться в&nbsp;продуктах и&nbsp;подобрать комфортный рацион.</p>
-      <a class="btn" href="#">Получить <i data-lucide="arrow-right"></i></a>
+<section class="adv wrap" aria-label="Возможности приложения">
+  <div class="card adv__card adv__card--intro">
+    <h2 class="adv__h">Ваш личный диетолог — всегда под рукой</h2>
+    <p class="adv__p">Задавайте вопросы, получайте анализ и следите за наблюдениями</p>
+  </div>
+  <ul class="card adv__card adv__card--q">
+    <li><svg><use href="#i-check"/></svg>Почему вчера могло раздуть живот?</li>
+    <li><svg><use href="#i-check"/></svg>Что обеденного дня с запором?</li>
+    <li><svg><use href="#i-check"/></svg>Что я ела перед эпизодом жидкого стула?</li>
+    <li><svg><use href="#i-check"/></svg>Что съесть завтра с учётом моих записей?</li>
+  </ul>
+  <div class="card adv__card adv__card--chart">
+    <p class="adv__cap">Наблюдения</p>
+    <p class="chips"><i class="is-on">7 дней</i><i>30 дней</i><i>90 дней</i></p>
+    <div class="chart" role="img" aria-label="Учебный график самочувствия за 7 дней">
+      <svg viewBox="6 0 413 239" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#083439"/><stop offset="1" stop-color="#16919F"/></linearGradient></defs>
+        <rect x="6.666" y="1.26" width="412" height="237" fill="#09232C"/>
+        <g stroke="#0D2F37" vector-effect="non-scaling-stroke"><line x1="6.5" y1="1" x2="6.5" y2="238" vector-effect="non-scaling-stroke"/><line x1="75.334" y1="1" x2="75.334" y2="238" vector-effect="non-scaling-stroke"/><line x1="144.166" y1="1" x2="144.166" y2="238" vector-effect="non-scaling-stroke"/><line x1="213" y1="1" x2="213" y2="238" vector-effect="non-scaling-stroke"/><line x1="281.834" y1="1" x2="281.834" y2="238" vector-effect="non-scaling-stroke"/><line x1="350.666" y1="1" x2="350.666" y2="238" vector-effect="non-scaling-stroke"/><line x1="419.5" y1="1" x2="419.5" y2="238" vector-effect="non-scaling-stroke"/></g>
+        <g class="chart__bars" fill="url(#cg)" fill-opacity=".23" style="mix-blend-mode:screen"><path d="M6 160.779L75.19 105.367V239.375H6Z"/><path d="M75 102.703L144.19 129.411V239.375H75Z"/><path d="M144 129.067L213.19 92.348V239.375H144Z"/><path d="M213 93.717L283.064 76.475L282.19 239.375H213Z"/><path d="M282 78.14L351.19 87.722V239.376H282Z"/><path d="M351 88.848L419 43.479V239.375H351Z"/></g>
+        <path class="chart__curve" d="M6.961 160.113C8.762 158.615 60.324 119.875 76.264 103.018L143.967 128.392L213.72 93.581L282.654 76.758L349.535 88.248L418.879 45.164" fill="none" stroke="#00F6CE" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <i style="--x:.5;--y:160"></i><i style="--x:17;--y:104"></i><i style="--x:33.6;--y:127.5"></i><i style="--x:50.2;--y:93"></i><i style="--x:66.8;--y:77"></i><i style="--x:83.4;--y:88"></i><i style="--x:100;--y:45"></i>
     </div>
   </div>
-</div>
+</section>
 
-<footer class="footer footer--app">
-  <div class="container">
-    <a class="logo-row" href="index.html"><img src="img/logo-p.png" width="56" height="60" alt=""><span class="logo">Легче<sup>°</sup></span></a>
-    <nav class="footer__nav">
-      <a href="app.html">О приложении</a>
-      <a href="#">FAQ</a>
-      <a href="#">Условия</a>
-    </nav>
-    <div class="stores">
-      <a href="#" aria-label="Загрузить в App Store и Google Play"><img src="img/store2.png" alt="App Store и Google Play" width="440" height="72"></a>
-    </div>
+<section class="incl">
+  <div class="incl__head">
+    <h2 class="incl__h">Что входит<br>в стоимость</h2>
+    <p class="incl__price">990 ₽</p>
   </div>
+  <ul class="incl__list">
+    <li><svg><use href="#i-check-o"/></svg>Месяц в приложении без лимитов на распознавание еды по фото и вопросы ИИ</li>
+    <li><svg><use href="#i-check-o"/></svg>7 дней практики</li>
+    <li><svg><use href="#i-check-o"/></svg>4 урока</li>
+    <li><svg><use href="#i-check-o"/></svg>FODMAP-методичка на 92 страницы</li>
+  </ul>
+  <div class="incl__img"><img src="img/f/bigbanner-phone.webp" width="1400" height="769" alt="Экран приложения «Легче» с распознанным блюдом" loading="lazy"></div>
+</section>
+
+<section class="guide-wrap wrap">
+  <div class="guide box">
+    <div class="guide__text">
+      <h2 class="h2">Методичка для лёгкого старта</h2>
+      <p class="lead guide__lead">Скачайте подробный гид по FODMAP, чтобы быстрее разобраться в продуктах и подобрать комфортный рацион.</p>
+      <a class="btn btn--adapt" href="index.html#price">Получить <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="guide__img"><i class="guide__c1"></i><i class="guide__c2"></i><img src="img/f/metodichka.webp" width="1100" height="942" alt="FODMAP-методичка" loading="lazy"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer footer--app wrap">
+  <a class="footer__logo" href="index.html" aria-label="Легче"><img src="img/f/ico/logo-app.svg" width="65" height="60" alt=""><span class="logo">Легче<i></i></span></a>
+  <nav class="footer__nav" aria-label="Разделы">
+    <a href="index.html#about">Об интенсиве</a>
+    <a href="index.html#program">Программа</a>
+    <a href="index.html#expert">Эксперт</a>
+    <a href="index.html#price">Участвовать</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg><use href="#i-burger"/></svg></button>
 </footer>
 
+<div class="menu" id="menu" hidden>
+  <div class="menu__card" role="dialog" aria-label="Меню">
+    <div class="menu__head"><span class="footer__logo"><img src="img/f/ico/logo-app.svg" width="39" height="36" alt=""><span class="logo">Легче<i></i></span></span>
+      <button class="menu__close" type="button" aria-label="Закрыть меню"><svg><use href="#i-close"/></svg></button></div>
+    <nav class="menu__nav">
+      <a href="index.html#about">Об интенсиве <svg><use href="#i-arrow"/></svg></a>
+      <a href="index.html#program">Программа <svg><use href="#i-arrow"/></svg></a>
+      <a href="app.html">О приложении <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/main.js?v=1"></script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<script>lucide.createIcons();</script>
 <script src="js/chat.js?v=1"></script>
 </body>
 </html>

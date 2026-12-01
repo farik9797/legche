@@ -7,126 +7,178 @@
 <title>Как уменьшить вздутие за неделю — интенсив с Евгением Афанасьевым</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:wght@600&family=Onest:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
 <link rel="stylesheet" href="css/chat.css?v=2">
 </head>
-<body>
+<body class="page-intensive has-mobbar">
 
-<header class="header">
-  <div class="container">
-    <a class="logo logo--sans" href="index.html">Легче<sup>°</sup></a>
-    <nav class="nav">
-      <a href="#about">О марафоне</a>
-      <a href="#program">Программа</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn" href="#price">Участвовать <i data-lucide="arrow-right"></i></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 35 35"><path d="M5.814 17.444H29.074M18.898 27.62L29.074 17.444L18.898 7.269" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 35 35"><path d="M27.4 27.4L17.445 17.445M17.445 17.445L7.49 7.49M17.445 17.445L27.4 7.49M17.445 17.445L7.49 27.4" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 46 46"><path d="M7.906 35.218H38.094M7.906 23.718H38.094M7.906 12.218H38.094" fill="none" stroke="currentColor" stroke-width="3.472" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 38 38"><circle cx="18.55" cy="18.55" r="18.55" fill="#00F6CE"/><path d="M10.141 18.405L16.34 23.915L26.672 12.895" fill="none" stroke="#031E24" stroke-width="3.808" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="announce" id="announce">
+  <div class="announce__in">
+    <p class="announce__text"><img src="img/f/ico/calendar-sm.svg" width="50" height="50" alt="">
+      <span>28 ноября — старт интенсива «Как уменьшить вздутие за неделю» <b>|</b> 18:00</span></p>
+    <div class="announce__act">
+      <a class="announce__more" href="#price">Подробнее <svg><use href="#i-arrow"/></svg></a>
+      <button class="announce__close" type="button" aria-label="Скрыть объявление"><svg><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <i class="announce__glow" aria-hidden="true"></i>
+</div>
+
+<header class="header wrap">
+  <a class="logo" href="index.html" aria-label="Легче — на главную">Легче<i></i></a>
+  <nav class="header__nav" aria-label="Разделы">
+    <a href="#about">Об интенсиве</a>
+    <a href="#program">Программа</a>
+    <a href="app.html">О приложении</a>
+  </nav>
+  <div class="header__act">
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg><use href="#i-burger"/></svg></button>
+    <a class="btn btn--sm header__btn" href="#price">Участвовать <svg><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
-<section class="ihero" id="about">
-  <div class="container">
-    <div class="ihero__text">
-      <div class="label">Интенсив с Евгением Афанасьевым</div>
-      <h1>Как уменьшить <span class="mint">вздутие</span> за&nbsp;неделю</h1>
-      <p class="ihero__p">Практический интенсив, где вы узнаете, как понять причины вздутия и наладить питание с помощью ИИ-помощника.</p>
-      <a class="btn" href="#price">Участвовать в интенсиве <i data-lucide="arrow-right"></i></a>
-      <div class="feats">
-        <div class="feat"><i data-lucide="calendar-days"></i><span>7 дней<br>практики</span></div>
-        <div class="feat"><i data-lucide="square-play"></i><span>3 урока<br>+ вебинар<br>с экспертом</span></div>
-      </div>
+<main>
+<section class="hero wrap" id="about">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__text">
+    <p class="label hero__label">— Интенсив с Евгением Афанасьевым</p>
+    <h1 class="h1 hero__title"><span class="ln"><span>Как уменьшить</span></span><span class="ln"><span><em>вздутие</em> за<br class="br-d"> неделю</span></span></h1>
+    <p class="lead hero__lead">Практический интенсив, где вы узнаете, как понять причины вздутия и наладить питание с помощью ИИ-помощника.</p>
+    <a class="btn hero__btn" href="#price">Участвовать в интенсиве <svg><use href="#i-arrow"/></svg></a>
+    <div class="hero__inc">
+      <p class="inc"><img src="img/f/ico/calendar.svg" width="79" height="79" alt=""><span>7 дней<br>практики</span></p>
+      <p class="inc"><img src="img/f/ico/play.svg" width="79" height="79" alt=""><span>3 урока + вебинар<br>с экспертом</span></p>
     </div>
-    <div class="ihero__card"><img src="img/hero.png" width="810" height="790" alt="Евгений Афанасьев, 7 дней с экспертом"></div>
+  </div>
+  <div class="hero__card">
+    <img class="hero__photo" src="img/f/hero.webp" width="1470" height="1317" alt="Евгений Афанасьев, нутрициолог">
+    <img class="hero__photo hero__photo--m" src="img/f/hero-m.webp" width="754" height="904" alt="">
+    <div class="hero__pills">
+      <p class="pill hero__pill hero__pill--a">Практические рекомендации</p>
+      <p class="pill hero__pill hero__pill--b">Понятные объяснения<br class="br-dt"> и план действий</p>
+    </div>
+    <img class="hero__splash" src="img/f/ico/splash1.svg" width="61" height="50" alt="">
+    <p class="hero__badge"><b>7 дней</b>с экспертом</p>
   </div>
 </section>
 
 <section class="program" id="program">
-  <div class="container">
-    <div class="label">Программа интенсива</div>
-    <h2 class="h2 serif">7 дней — 7 небольших шагов<br>к ясности</h2>
-    <p class="lead">Каждый день — новый урок, практика и полезные инструменты<br>для комфортной жизни без вздутия.</p>
-    <div class="days">
-      <div class="days__row">
-        <div class="day"><span class="num">01</span><span>Что происходит с&nbsp;пищеварением и&nbsp;почему вздувает</span></div>
-        <div class="day"><span class="num">02</span><span>Как найти и&nbsp;исключить триггеры</span></div>
-        <div class="day"><span class="num">03</span><span>Продукты-провокаторы и&nbsp;FODMAP</span></div>
-        <div class="day"><span class="num">04</span><span>Как составить комфортное меню</span></div>
-      </div>
-      <div class="days__row">
-        <div class="day"><span class="num">05</span><span>Практика: анализ своего рациона</span></div>
-        <div class="day"><span class="num">06</span><span>План питания на&nbsp;неделю</span></div>
-        <div class="day"><span class="num">07</span><span>Ответы на&nbsp;вопросы от&nbsp;Евгения</span></div>
-      </div>
+  <div class="wrap">
+    <p class="label">— Программа интенсива</p>
+    <h2 class="h2">7 дней - 7 небольших шагов<br class="br-d"> к ясности</h2>
+    <p class="lead program__lead">Каждый день — новый урок, практика и полезные инструменты для комфортной жизни без вздутия.</p>
+    <ol class="steps">
+      <li class="card step" style="--bw:31.3;--tw:19.8"><b class="num">01</b><span>Что происходит с пищеварением и почему вздувает</span></li>
+      <li class="card step" style="--bw:26.9"><b class="num">02</b><span>Как найти<br class="br-d"> и исключить<br> триггеры</span></li>
+      <li class="card step" style="--bw:26.8;--tw:13.4"><b class="num">03</b><span>Продукты-провокаторы<br class="br-t"> и FODMAP</span></li>
+      <li class="card step" style="--bw:29.6"><b class="num">04</b><span>Как составить<br class="br-d"> комфортное<br class="br-d"> меню</span></li>
+      <li class="card step" style="--bw:43.1;--tw:31.6"><b class="num">05</b><span>Практика: анализ своего<br class="br-t"> рациона</span></li>
+      <li class="card step" style="--bw:41.9"><b class="num">06</b><span>План питания<br class="br-dt"> на неделю</span></li>
+      <li class="card step step--wide" style="--bw:52.3"><b class="num">07</b><span>Ответы на вопросы<br class="br-d"> от Евгения</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bonus wrap" id="app">
+  <div class="bonus__text">
+    <p class="label">— Бонус к интенсиву</p>
+    <h2 class="h2">Приложение<br>«Легче» — ваш<br><em>личный помощник</em><br>в питании</h2>
+    <p class="lead bonus__lead">Фиксируйте еду, отмечайте симптомы и получайте персональные рекомендации от ИИ-диетолога.</p>
+    <a class="btn btn--adapt" href="app.html">Узнать больше <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="bonus__img">
+    <img class="bonus__phones" src="img/f/app-phones.webp" width="1378" height="1390" alt="Экраны приложения «Легче»: дневник питания и чат с ИИ-помощником" loading="lazy">
+    <img class="splash bonus__s1" src="img/f/ico/splash2.svg" width="70" height="76" alt="">
+    <img class="splash bonus__s2" src="img/f/ico/splash3.svg" width="56" height="66" alt="">
+  </div>
+</section>
+
+<section class="expert-wrap wrap" id="expert">
+  <div class="expert box">
+    <div class="expert__img"><img src="img/f/expert.webp" width="1499" height="1058" alt="Евгений Афанасьев" loading="lazy"><img class="expert__img-m" src="img/f/expert-m.webp" width="1123" height="877" alt="" loading="lazy"></div>
+    <div class="expert__text">
+      <p class="label">Ваш эксперт</p>
+      <h2 class="h2">Евгений Афанасьев</h2>
+      <p class="lead expert__lead">Практикующий клинический и интегративный нутрициолог с научным подходом, лектор и эксперт по здоровью.</p>
+      <ul class="stats">
+        <li class="pill stat"><b>7 лет</b>практики</li>
+        <li class="pill stat"><b>25 лет</b>опыта</li>
+        <li class="pill stat"><b>1000 +</b>консультаций</li>
+      </ul>
+      <a class="more" href="https://aevgeniy.ru/" target="_blank" rel="noopener">Подробнее об эксперте и его программах <img src="img/f/ico/ext.svg" width="29" height="29" alt=""></a>
     </div>
   </div>
 </section>
 
-<section class="bonus">
-  <div class="container">
-    <div class="bonus__text">
-      <div class="label">Бонус к интенсиву</div>
-      <h2 class="h2 serif">Приложение «Легче»&nbsp;— ваш личный помощник в&nbsp;питании</h2>
-      <p class="lead">Фиксируйте еду, отмечайте симптомы и&nbsp;получайте персональные рекомендации от&nbsp;ИИ-диетолога.</p>
-      <a class="btn" href="app.html">Узнать больше <i data-lucide="arrow-right"></i></a>
+<section class="get-wrap wrap" id="price">
+  <div class="get box">
+    <div class="get__list">
+      <h2 class="h2">Что вы <em>получите</em><br>на интенсиве</h2>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>7 дней практики</li>
+        <li><svg><use href="#i-check"/></svg>3 урока вебинара</li>
+        <li><svg><use href="#i-check"/></svg>Поддержка и ответы на вопросы</li>
+        <li><svg><use href="#i-check"/></svg>Месячную безлимитную подписку на «Легче»</li>
+        <li><svg><use href="#i-check"/></svg>Методичку по FODMAP-диете с рецептами и этапами ввода</li>
+      </ul>
     </div>
-    <div class="bonus__phone"><img src="img/phone1.png" width="770" height="690" alt="Чат с ИИ-помощником в приложении «Легче»"></div>
+    <i class="get__line" aria-hidden="true"></i>
+    <div class="get__buy">
+      <div class="get__price">
+        <p class="get__cap">Участие в интенсиве</p>
+        <p class="get__sum"><b>990 ₽</b><s>2990 ₽</s></p>
+        <a class="btn get__btn" href="#price">Участвовать <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="sticker" aria-hidden="true">
+        <i class="sticker__bg"></i>
+        <span class="sticker__t">Всего<br>990 ₽ !</span>
+        <svg class="sticker__v sticker__v6" viewBox="-4 -4 175 27"><path d="M0 6.724C32.672 20.173 122.244 25.895 166.356 0" fill="none" stroke="#C9F840" stroke-width="6.207" stroke-linecap="round"/></svg>
+        <svg class="sticker__v sticker__v7" viewBox="-4 -4 175 33"><path d="M0 8.687C45.583 28.705 122.423 34.787 166.356 0" fill="none" stroke="#C9F840" stroke-width="6.207" stroke-linecap="round"/></svg>
+        <svg class="sticker__v sticker__v8" viewBox="-4 -4 111 24"><path d="M0 0C32.479 15.841 75.651 19.129 102.95 12.192" fill="none" stroke="#164650" stroke-width="6.207" stroke-linecap="round"/></svg>
+      </div>
+    </div>
   </div>
 </section>
+</main>
 
-<div class="expert-wrap">
-  <div class="container">
-    <div class="expert">
-      <div class="expert__photo"><img src="img/expert.png" width="660" height="524" alt="Евгений Афанасьев"></div>
-      <div class="expert__body">
-        <div class="label label--plain">Ваш эксперт</div>
-        <h2 class="expert__name serif">Евгений Афанасьев</h2>
-        <p class="expert__p">Практикующий клинический и интегративный нутрициолог с научным подходом, лектор и&nbsp;эксперт по&nbsp;здоровью.</p>
-        <div class="stats">
-          <div class="stat">7 лет<small>практики</small></div>
-          <div class="stat">25+ лет<small>опыта</small></div>
-          <div class="stat">1 000+<small>консультаций</small></div>
-        </div>
-        <a class="more" href="https://aevgeniy.ru/">Подробнее об эксперте и его программах <i data-lucide="arrow-right"></i></a>
-      </div>
-    </div>
+<footer class="footer wrap">
+  <a class="footer__logo" href="index.html" aria-label="Легче"><img src="img/f/ico/logo-app.svg" width="65" height="60" alt=""><span class="logo">Легче<i></i></span></a>
+  <nav class="footer__nav" aria-label="Разделы">
+    <a href="#about">Об интенсиве</a>
+    <a href="#program">Программа</a>
+    <a href="#expert">Эксперт</a>
+    <a href="app.html">Приложение</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg><use href="#i-burger"/></svg></button>
+</footer>
 
-    <div class="price" id="price">
-      <div class="price__left">
-        <h3 class="serif">Что вы получите<br>на интенсиве</h3>
-        <ul class="checks">
-          <li><span class="ck"><i data-lucide="check"></i></span>7 дней практики</li>
-          <li><span class="ck"><i data-lucide="check"></i></span>3 урока и вебинар</li>
-          <li><span class="ck"><i data-lucide="check"></i></span>Поддержка и ответы на вопросы</li>
-        </ul>
-      </div>
-      <div class="price__right">
-        <h3>Участие в интенсиве</h3>
-        <div class="price__sum"><b>990 ₽</b><s>2 990 ₽</s></div>
-        <a class="btn" href="#">Участвовать <i data-lucide="arrow-right"></i></a>
-      </div>
-      <div class="hand" aria-hidden="true">Всего<br>990 ₽!</div>
-    </div>
+<div class="mobbar">
+  <a class="btn" href="#price">Участвовать в интенсиве <svg><use href="#i-arrow"/></svg></a>
+</div>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu__card" role="dialog" aria-label="Меню">
+    <div class="menu__head"><span class="footer__logo"><img src="img/f/ico/logo-app.svg" width="39" height="36" alt=""><span class="logo">Легче<i></i></span></span>
+      <button class="menu__close" type="button" aria-label="Закрыть меню"><svg><use href="#i-close"/></svg></button></div>
+    <nav class="menu__nav">
+      <a href="#about">Об интенсиве <svg><use href="#i-arrow"/></svg></a>
+      <a href="#program">Программа <svg><use href="#i-arrow"/></svg></a>
+      <a href="app.html">О приложении <svg><use href="#i-arrow"/></svg></a>
+    </nav>
   </div>
 </div>
 
-<footer class="footer">
-  <div class="container">
-    <a class="logo-row" href="index.html"><img src="img/logo-a.png" width="60" height="72" alt=""><span class="logo logo--sans">Легче<sup>°</sup></span></a>
-    <nav class="footer__nav">
-      <a href="app.html">О приложении</a>
-      <a href="#faq">FAQ</a>
-      <a href="#">Условия</a>
-    </nav>
-    <div class="stores">
-      <a href="#" aria-label="Загрузить в App Store"><img src="img/store.png" alt="App Store и Google Play" width="476" height="72"></a>
-    </div>
-  </div>
-</footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/main.js?v=1"></script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<script>lucide.createIcons();</script>
 <script src="js/chat.js?v=1"></script>
 </body>
 </html>
