@@ -142,7 +142,13 @@
   }
   function addNode(node) { queue = queue.then(function () { log.appendChild(node); icons(); scroll(); }); return queue; }
 
+  var awaitYes = false; /* бот спросил «Хотите участвовать?» и ждёт ответа */
+  var YES = /^(да|ага|угу|ок|окей|хочу|конечно|давай|давайте|согласен|согласна|участвую|go|yes)(\s|$)/;
+  var NO = /^(нет|неа|не сейчас|не хочу|не надо|потом|позже|подумаю|no)(\s|$)/;
+  var BUY = /(участв|оплат|купить|куплю|записат|записыв|запиши)/;
+
   function disableOld() {
+    awaitYes = false;
     log.querySelectorAll('.lc-opts:not(.is-used), .lc-cta:not(.is-used)').forEach(function (n) { n.classList.add('is-used'); });
   }
 
@@ -192,6 +198,7 @@
     say(s.a, true);
     say(['Хотите участвовать?']);
     addNode(cta(s));
+    awaitYes = true;
   }
 
   function showList(text) {
@@ -271,8 +278,16 @@
     var key = text.toLowerCase().replace(/\s+/g, ' ').replace(/[?!.]+$/, '');
     var hit = SCENARIOS.filter(function (s) { return s.q.toLowerCase().replace(/\?$/, '') === key; })[0];
     if (hit) return run(hit.id);
+    var plain = key.replace(/ё/g, 'е').replace(/[,.!?)(]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var asked = awaitYes;
     disableOld();
     user(text);
+    /* «да» на вопрос «Хотите участвовать?» или явное желание участвовать — сразу к оплате */
+    if ((asked && YES.test(plain) && !/(^|\s)(не|нет)(\s|$)/.test(plain)) || (BUY.test(plain) && !NO.test(plain) && !/(^|\s)не(\s|$)/.test(plain))) {
+      queue = queue.then(function () { return wait(400); }).then(function () { showFinal(true); });
+      return;
+    }
+    if (asked && NO.test(plain)) return showList('Хорошо. Если остались вопросы, выберите из списка:');
     showList(FALLBACK);
   });
 
