@@ -79,7 +79,7 @@
     var ah = document.querySelector('.ahero');
     if (ah) {
       gs.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1 })
-        .from(ah.querySelectorAll('.ahero__top, .ahero__title, .lead, .btn'), { autoAlpha: 0, y: 30, duration: 0.9, stagger: 0.12 }, 0)
+        .from(ah.querySelectorAll('.ahero__top, .ahero__title, .lead, .btn'), { autoAlpha: 0, y: 30, duration: 0.9, stagger: 0.12, clearProps: 'transform' }, 0)
         .from(ah.querySelector('.ahero__img'), { autoAlpha: 0, duration: 1.2 }, 0.1)
         .from(ah.querySelector('.ahero__phone'), { y: 80, rotation: 4, duration: 1.3 }, 0.15)
         .from(ah.querySelector('.ahero__s'), { autoAlpha: 0, scale: 0, duration: 0.6, ease: 'back.out(2.2)' }, 0.9);
@@ -102,11 +102,11 @@
   var tl = g.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1 });
   tl.from(q('.hero__card'), { autoAlpha: 0, y: 40, scale: 0.96, duration: 1.1, ease: 'power2.out' }, 0)
     .from(photo, { scale: 1.12, yPercent: 5, duration: 1.6, ease: 'power2.out', transformOrigin: '50% 80%' }, 0)
-    .from(q('.hero__label'), { autoAlpha: 0, y: 16, duration: 0.6 }, 0.2)
+    .from(q('.hero__label'), { autoAlpha: 0, y: 16, duration: 0.6, clearProps: 'transform' }, 0.2)
     .from(q('.hero__title .ln > span'), { yPercent: 105, duration: 0.9, stagger: 0.12 }, 0.3)
-    .from(q('.hero__lead'), { autoAlpha: 0, y: 20, duration: 0.7 }, 0.65)
-    .from(q('.hero__btn'), { autoAlpha: 0, y: 20, duration: 0.7 }, 0.8)
-    .from(q('.inc'), { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1 }, 0.95)
+    .from(q('.hero__lead'), { autoAlpha: 0, y: 20, duration: 0.7, clearProps: 'transform' }, 0.65)
+    .from(q('.hero__btn'), { autoAlpha: 0, y: 20, duration: 0.7, clearProps: 'transform' }, 0.8)
+    .from(q('.inc'), { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1, clearProps: 'transform' }, 0.95)
     .from(q('.hero__pill'), { autoAlpha: 0, y: 30, scale: 0.9, duration: 0.8, stagger: 0.15, ease: 'back.out(1.6)' }, 0.7)
     .from(q('.hero__badge'), { scale: 0, rotation: -120, duration: 1, ease: 'back.out(1.5)' }, 0.85)
     .from(q('.hero__splash'), { autoAlpha: 0, scale: 0, rotation: -45, duration: 0.6, ease: 'back.out(2.2)', transformOrigin: '0% 100%' }, 1.2);
