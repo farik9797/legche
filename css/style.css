@@ -290,3 +290,36 @@ ul{padding:0;list-style:none}
   .stores{margin-left:0}
 }
 .logo--sans{font:700 31px/1 var(--sans);letter-spacing:-.02em}
+
+/* ---------- широкие экраны, как aevgeniy.ru: рамка 1512 (контент 1432 + поля 40), шрифты не растут ---------- */
+@media (min-width:1201px){
+  .container{width:min(1432px,100% - 80px)}
+  .container--app{width:min(1185px,(100% - 80px)*.8274)}
+  .band .container{width:min(1350px,(100% - 80px)*.943)}
+  .footer--app .container{width:min(1325px,(100% - 80px)*.925)}
+  .ihero .container{grid-template-columns:minmax(0,539fr) 561fr}
+  .bonus .container{grid-template-columns:minmax(0,569fr) 535fr}
+  .expert{grid-template-columns:445fr 651fr}
+  .price{grid-template-columns:490fr 598fr}
+  .ahero .container{grid-template-columns:minmax(0,458fr) 472fr}
+  .author{grid-template-columns:350fr 538fr}
+  .diary{grid-template-columns:minmax(0,440fr) 490fr}
+  .band .container{grid-template-columns:270fr 290fr 500fr}
+  .guide{grid-template-columns:330fr 544fr}
+  /* высота карточек по тексту, фото заполняет колонку */
+  .expert__photo{position:relative;min-height:354px}
+  .author .expert__photo{min-height:350px}
+  .expert__photo img{position:absolute;inset:0}
+  .days-log{max-width:460px}
+  /* края вырезок телефонов растворяются в фоне */
+  .bonus__phone img,.ahero__phone img,.diary__phone img{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%);
+    mask-composite:intersect}
+  .band__phone{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 10%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 10%);
+    mask-composite:intersect}
+}
