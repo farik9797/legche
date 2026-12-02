@@ -94,15 +94,25 @@
     var btn = form.querySelector('.mform__btn');
     var name = form.elements.name, email = form.elements.email, agree = form.elements.agree;
     function valid() { return name.value.trim().length > 1 && EMAIL.test(email.value.trim()) && agree.checked; }
+    /* как в макете: кнопка серая, пока не отмечено согласие; поля проверяются при отправке */
+    function sync() { btn.disabled = !agree.checked; }
+    function markBad() {
+      var bad = [];
+      if (name.value.trim().length < 2) bad.push(name);
+      if (!EMAIL.test(email.value.trim())) bad.push(email);
+      bad.forEach(function (i) { i.closest('.field').classList.add('is-bad'); });
+      if (bad[0]) bad[0].focus();
+    }
     form.addEventListener('input', function (e) {
-      btn.disabled = !valid();
+      sync();
       if (e.target.closest('.field')) e.target.closest('.field').classList.remove('is-bad');
     });
-    form.addEventListener('change', function () { btn.disabled = !valid(); });
+    form.addEventListener('change', sync);
     email.addEventListener('blur', function () { if (email.value && !EMAIL.test(email.value.trim())) email.closest('.field').classList.add('is-bad'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!valid() || form.elements.website.value) return;
+      if (form.elements.website.value) return;
+      if (!valid()) return markBad();
       var data = { form: form.dataset.kind, name: name.value.trim(), email: email.value.trim(), phone: form.elements.phone.value.trim(), page: location.pathname, sent: new Date().toISOString() };
       var cfg = window.LEGCHE_FORM || {};
       var err = form.querySelector('.mform__err'); if (err) err.remove();

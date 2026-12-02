@@ -615,6 +615,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
              linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
 .modal__x{position:absolute;right:2.1rem;top:2.3rem;z-index:2;width:4rem;height:4rem;display:grid;place-items:center;border-radius:50%;transition:opacity .2s,background .2s}
 .modal__x img{width:100%;height:100%}
+.modal__x .x-m{display:none}
 .modal__x:hover{background:rgba(255,255,255,.06)}
 .modal__box:focus{outline:none}
 .modal__t{position:relative;font:500 5.3rem/1.11 var(--serif);max-width:56.3rem}
@@ -667,10 +668,12 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @media (max-width:600px){
   .modal{padding:2rem 1.65rem}
   .modal__box{width:36rem;padding:5.8rem 2rem 2rem;border-radius:2rem}
-  .modal__x{width:2rem;height:2rem;right:2rem;top:2rem}
+  .modal__x{width:2.2rem;height:2.2rem;right:1.9rem;top:1.9rem}
+  .modal__x .x-d{display:none}
+  .modal__x .x-m{display:block}
   .modal__t{font-size:3rem;max-width:none}
   .modal__sub{font-size:1.6rem}
-  .field{height:5.4rem;padding:1rem 2rem 1rem 1rem;gap:1rem;border-radius:2rem}
+  .field{height:5.4rem;padding:1rem 2rem 1rem 1rem;gap:1rem;border-radius:10rem}
   .field img{width:3.2rem;height:3.2rem}
   .field input{font-size:max(1.6rem,16px)}
   .agree{font-size:1.6rem}
