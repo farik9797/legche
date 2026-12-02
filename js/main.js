@@ -35,8 +35,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- попапы: форма регистрации / методичка → «Спасибо» ----------
-     Куда отправлять заявки: window.LEGCHE_FORM = { endpoint: 'https://…' } (POST JSON).
-     Пока адреса нет — заявка не отправляется, просто показывается «Спасибо» (демо). */
+     Куда отправлять заявки: window.LEGCHE_FORM = { ajax: admin-ajax.php, nonce } (WordPress)
+     или { endpoint: 'https://…' } (POST JSON). Без них — демо: сразу «Спасибо». */
   var openModal = null, lastTrigger = null, okTimer = null;
   function showModal(id, trigger) {
     var m = document.getElementById(id);
@@ -119,9 +119,19 @@
       var cfg = window.LEGCHE_FORM || {};
       var err = form.querySelector('.mform__err'); if (err) err.remove();
       btn.classList.add('is-sending');
-      var req = cfg.endpoint
-        ? fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); })
-        : Promise.resolve(console.info('[Легче] демо-заявка, адрес отправки не задан:', data));
+      var req;
+      if (cfg.ajax) { /* WordPress: admin-ajax af_lead → письмо + раздел «Заявки» */
+        var fd = new FormData();
+        fd.append('action', 'af_lead'); fd.append('nonce', cfg.nonce); fd.append('form', data.form);
+        fd.append('contacts', JSON.stringify({ name: data.name, email: data.email, phone: data.phone }));
+        fd.append('page', location.href);
+        req = fetch(cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+          .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.success) throw new Error('lead'); });
+      } else if (cfg.endpoint) {
+        req = fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); });
+      } else {
+        req = Promise.resolve(console.info('[Легче] демо-заявка, адрес отправки не задан:', data));
+      }
       req.then(function () {
         form.reset(); btn.disabled = true;
         showModal(form.dataset.thanks);

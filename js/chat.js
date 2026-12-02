@@ -1,5 +1,6 @@
-/* Мини-чат «Помощник Евгения»: 5 готовых сценариев, без ИИ и без сервера.
-   Тексты ответов — в SCENARIOS. Ссылка «Перейти к оплате» — window.LEGCHE_CHAT.payUrl
+/* Мини-чат «Помощник Евгения»: готовые сценарии, без ИИ и без сервера.
+   Тексты — window.LEGCHE_CHAT (на сайте их отдаёт WordPress из раздела «Чат-консультант»),
+   без него — значения ниже. Ссылка «Перейти к оплате» — LEGCHE_CHAT.payUrl
    (по умолчанию #price на странице интенсива). */
 (function () {
   'use strict';
@@ -9,11 +10,14 @@
   var PAY_URL = CFG.payUrl || (onIntensive ? '#price' : 'index.html#price');
   var AVATAR = CFG.avatar || 'img/author.png';
 
-  var GREETING = 'Здравствуйте! 👋<br>Я помогу разобраться, как уменьшить вздутие за неделю и что вы получите за 990 ₽.';
-  var ASK = 'Что вас интересует?';
-  var FALLBACK = 'Пока я отвечаю на частые вопросы. Выберите, что вас интересует:';
+  var GREETING = CFG.greeting || 'Здравствуйте! 👋<br>Я помогу разобраться, как уменьшить вздутие за неделю и что вы получите за 990 ₽.';
+  var ASK = CFG.ask || 'Что вас интересует?';
+  var FALLBACK = CFG.fallback || 'Пока я отвечаю на частые вопросы. Выберите, что вас интересует:';
+  var AFTER = CFG.after || 'Хотите участвовать?';
+  var YES_BTN = CFG.yesBtn || 'Да, участвую за 990 ₽';
+  var FIN = CFG.final || {};
 
-  var SCENARIOS = [
+  var SCENARIOS = (CFG.scenarios && CFG.scenarios.length) ? CFG.scenarios : [
     {
       id: 'fit',
       q: 'Подойдёт ли мне интенсив?',
@@ -165,18 +169,20 @@
 
   function cta(s) {
     var w = el('div', 'lc-cta');
-    var yes = el('button', 'lc-btn lc-btn--lime', 'Да, участвую за 990 ₽ <i data-lucide="arrow-right"></i>');
+    var yes = el('button', 'lc-btn lc-btn--lime', YES_BTN + ' <i data-lucide="arrow-right"></i>');
     yes.type = 'button'; yes.dataset.act = 'buy';
     w.appendChild(yes);
     var more;
-    if (s.more.href) {
+    if (!s.more || !s.more.label) {
+      more = null;
+    } else if (s.more.href) {
       more = el('a', 'lc-btn lc-btn--line', s.more.label + ' <i data-lucide="arrow-up-right"></i>');
       more.href = s.more.href; more.target = '_blank'; more.rel = 'noopener';
     } else {
       more = el('button', 'lc-btn lc-btn--line', s.more.label);
       more.type = 'button'; more.dataset.go = s.more.go;
     }
-    w.appendChild(more);
+    if (more) w.appendChild(more);
     var back = el('button', 'lc-link', 'Другие вопросы');
     back.type = 'button'; back.dataset.act = 'list';
     w.appendChild(back);
@@ -196,7 +202,7 @@
     disableOld();
     user(s.q);
     say(s.a, true);
-    say(['Хотите участвовать?']);
+    say([AFTER]);
     addNode(cta(s));
     awaitYes = true;
   }
@@ -212,9 +218,9 @@
   final.hidden = true;
   final.innerHTML =
     '<span class="lc-final__ok"><i data-lucide="check"></i></span>' +
-    '<h3>Отлично!</h3>' +
-    '<p>Вы на шаг ближе к комфортной жизни без вздутия!</p>' +
-    '<div class="lc-final__price">Участие в интенсиве<b>всего за <em>990 ₽</em></b></div>' +
+    '<h3>' + (FIN.title || 'Отлично!') + '</h3>' +
+    '<p>' + (FIN.text || 'Вы на шаг ближе к комфортной жизни без вздутия!') + '</p>' +
+    '<div class="lc-final__price">' + (FIN.cap || 'Участие в интенсиве') + '<b>всего за <em>' + (FIN.price || '990 ₽') + '</em></b></div>' +
     '<a class="lc-btn lc-btn--lime lc-btn--lg" href="' + PAY_URL + '" data-act="pay">Перейти к оплате <i data-lucide="arrow-right"></i></a>' +
     '<button type="button" class="lc-link" data-act="back">Вернуться к вопросам</button>';
   box.insertBefore(final, form);
