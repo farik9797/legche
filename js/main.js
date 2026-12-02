@@ -45,14 +45,27 @@
     lastTrigger = trigger || lastTrigger;
     m.hidden = false; openModal = m; doc.classList.add('modal-open');
     var box = m.querySelector('.modal__box');
+    fitModal(box);
     if (window.gsap && !reduce) {
       gsap.fromTo(m, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' });
       gsap.fromTo(box, { y: 30, scale: 0.97 }, { y: 0, scale: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform' });
     }
     var f = m.querySelector('input:not([type=checkbox]):not(.mform__hp)');
-    setTimeout(function () { (f || m.querySelector('.modal__x')).focus({ preventScroll: true }); }, 60);
+    if (!f) box.setAttribute('tabindex', '-1');
+    setTimeout(function () { (f || box).focus({ preventScroll: true }); }, 60);
     return true;
   }
+  /* на планшетных ширинах rem крупнее 10px — попап не должен быть больше десктопного (790 px) */
+  function fitModal(box) {
+    box.style.zoom = '';
+    if (innerWidth <= 600) return; /* на телефоне окно и так по ширине экрана, высота прокручивается */
+    var rem = parseFloat(getComputedStyle(doc).fontSize) || 10;
+    var k = Math.min(1, 10 / rem);                                      /* не крупнее десктопного */
+    k = Math.min(k, (innerHeight - 40) / box.offsetHeight);             /* и помещается по высоте */
+    k = Math.max(k, 0.72);                                              /* но не мельче 72% */
+    if (k < 0.995) box.style.zoom = String(k);
+  }
+  window.addEventListener('resize', function () { if (openModal) fitModal(openModal.querySelector('.modal__box')); });
   function hideModal(silent) {
     if (!openModal) return;
     var m = openModal; openModal = null; clearTimeout(okTimer);

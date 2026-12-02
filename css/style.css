@@ -616,6 +616,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .modal__x{position:absolute;right:2.1rem;top:2.3rem;z-index:2;width:4rem;height:4rem;display:grid;place-items:center;border-radius:50%;transition:opacity .2s,background .2s}
 .modal__x img{width:100%;height:100%}
 .modal__x:hover{background:rgba(255,255,255,.06)}
+.modal__box:focus{outline:none}
 .modal__t{position:relative;font:500 5.3rem/1.11 var(--serif);max-width:56.3rem}
 .modal__sub{position:relative;margin-top:2rem;font:500 2.4rem/1.375 var(--sans)}
 .mform{position:relative;display:flex;flex-direction:column;margin-top:4rem}
