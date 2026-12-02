@@ -635,7 +635,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .mform__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .agree{display:flex;align-items:flex-start;gap:2rem;margin-top:4rem;font:500 2.4rem/1.375 var(--sans);cursor:pointer}
 .agree input{position:absolute;opacity:0;width:1px;height:1px}
-.agree__box{flex:none;display:grid;place-items:center;width:3.6rem;height:3.6rem;margin-top:.1rem;border-radius:.6rem;border:.2rem solid var(--lime);transition:background .2s}
+.agree__box{flex:none;display:grid;place-items:center;width:3.6rem;height:3.6rem;margin-top:.1rem;border-radius:.6rem;background:var(--lime);transition:background .2s,box-shadow .2s}
+.agree:hover .agree__box{box-shadow:0 0 0 .4rem rgba(201,248,64,.18)}
 .agree__box img{width:1.72rem;height:1.52rem;opacity:0;transition:opacity .2s}
 .agree input:checked+.agree__box{background:var(--lime)}
 .agree input:checked+.agree__box img{opacity:1}
@@ -644,7 +645,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .agree__link:hover{text-decoration-color:currentColor}
 .mform__btn{align-self:flex-start;margin-top:4rem;height:7.4rem;padding:0 3rem;gap:1.3rem;border-radius:10rem}
 .mform__btn svg{width:2.4rem;height:2.4rem}
-.mform__btn:disabled{background:#4e4e4e;color:#272727;cursor:not-allowed}
+.mform__btn:disabled{height:7.8rem;padding:0 4.36rem;gap:1.89rem;background:#4e4e4e;color:#272727;cursor:not-allowed}
+.mform__btn:disabled svg{width:3.49rem;height:3.49rem}
 .mform__btn:disabled svg{transform:none}
 .mform__btn.is-sending{opacity:.7;pointer-events:none}
 .t-mob{display:none}
@@ -679,10 +681,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
   .field img{width:3.2rem;height:3.2rem}
   .field input{font-size:max(1.6rem,16px)}
   .agree{font-size:1.6rem}
-  .agree__box{width:1.9rem;height:1.9rem;border-radius:.3rem;border-width:.15rem}
+  .agree__box{width:1.9rem;height:1.9rem;border-radius:.3rem}
   .agree__box img{width:.92rem;height:.81rem}
-  .mform__btn{height:3.9rem;padding:0 2rem;font-size:1.6rem}
-  .mform__btn svg{width:1.6rem;height:1.6rem}
+  .mform__btn,.mform__btn:disabled{height:3.9rem;padding:0 2rem;gap:1.3rem;font-size:1.6rem}
+  .mform__btn svg,.mform__btn:disabled svg{width:1.6rem;height:1.6rem}
   .t-full{display:none}
   .t-mob{display:inline}
   .mform__safe{font-size:1.6rem}
