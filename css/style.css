@@ -32,7 +32,7 @@ em{font-style:normal;color:var(--mint)}
 
 .btn{display:inline-flex;align-items:center;gap:1.89rem;height:7.79rem;padding:0 4.36rem;border-radius:14.5rem;background:var(--lime);color:var(--ink);font:600 2.617rem/1 var(--sans);white-space:nowrap;transition:background .25s,box-shadow .25s;cursor:pointer}
 .btn svg{width:3.49rem;height:3.49rem;flex:none;transition:transform .25s}
-.btn:hover{background:#dcff6e;box-shadow:0 1rem 3rem rgba(201,248,64,.25)}
+.btn:hover{background:#aad139}
 .btn:hover svg{transform:translateX(.5rem)}
 .btn--sm{height:6.6rem;padding:0 3rem;gap:1.3rem;font-size:1.8rem;border-radius:10rem}
 .btn--sm svg{width:2.4rem;height:2.4rem}
@@ -134,20 +134,21 @@ em{font-style:normal;color:var(--mint)}
 
 /* ---------- что вы получите ---------- */
 .get-wrap{margin-top:6rem;width:143.3rem}
-.get{display:flex;align-items:center;gap:2rem;height:57.04rem;padding:4rem;border:0;background:var(--box)}
-.get__list{width:69.9rem;flex:none}
-.checks{display:flex;flex-direction:column;gap:2rem;margin-top:4rem;width:58.61rem;font:500 2.4rem/1.375 var(--sans)}
+.get{display:flex;align-items:center;gap:2rem;height:51.3rem;padding:4rem;border:0;background:var(--box)}
+.get__list{width:83.8rem;flex:none}
+.checks{display:flex;flex-direction:column;gap:2rem;margin-top:4rem;font:500 2.4rem/1.375 var(--sans)}
 .checks li{display:flex;align-items:center;gap:1rem}
 .checks li:last-child{align-items:flex-start}
 .checks svg{width:3.71rem;height:3.71rem;flex:none}
-.get__line{flex:none;width:.2rem;height:49.04rem;background:var(--lime)}
-.get__buy{display:flex;align-items:center;gap:2rem;flex:none}
-.get__price{display:flex;flex-direction:column;justify-content:space-between;width:34.6rem;height:49.04rem;padding-left:2rem}
+.get__line{flex:none;width:.2rem;height:43.3rem;background:var(--lime)}
+.get__buy{display:flex;flex-direction:column;flex:none;width:47.5rem;height:43.3rem;padding-left:2rem}
+.get__price{display:contents}
 .get__cap{font:500 2.4rem/1.375 var(--sans)}
-.get__sum{display:flex;flex-direction:column;margin-top:2rem;margin-bottom:auto}
+.get__sum{display:flex;align-items:center;gap:3.4rem;margin-top:2rem}
 .get__sum b{font:600 9.6rem/1.375 var(--sans);color:var(--lime)}
 .get__sum s{font:600 3.663rem/1.375 var(--sans);color:#8d959a;text-decoration:none}
-.get__btn{width:30.5rem}
+.get__btn{width:30.5rem;order:5;margin-top:auto}
+.get .sticker{display:none}
 .sticker{position:relative;flex:none;width:25.66rem;height:23.43rem}
 .sticker>*{position:absolute;left:0;top:0;transform-origin:0 0}
 .sticker__bg{width:28.505rem;height:20.47rem;border-radius:50%;background:#09323b;transform:translate(-3.9rem,6.131rem) rotate(-18.7deg)}
@@ -156,6 +157,16 @@ em{font-style:normal;color:var(--mint)}
 .sticker__v6{width:17.5rem;height:2.7rem;transform:translate(6.695rem,21.646rem) rotate(-9.45deg) translate(-.4rem,-.4rem)}
 .sticker__v7{width:17.5rem;height:3.3rem;transform:translate(19.917rem,2.472rem) rotate(172.92deg) translate(-.4rem,-.4rem)}
 .sticker__v8{width:11.1rem;height:2.4rem;transform:translate(21.258rem,3.775rem) rotate(175.76deg) translate(-.4rem,-.4rem)}
+/* новый стикер (десктоп, макет v2) — геометрия из relativeTransform Figma */
+.sticker2{position:relative;flex:none;order:4;width:45.5rem;height:13.35rem;margin-top:auto}
+.sticker2__g{position:absolute;inset:0} /* у GROUP в Figma дети позиционируются от родительского фрейма */
+.sticker2__g>*{position:absolute;left:0;top:0;transform-origin:0 0}
+.sticker2__bg{width:42.509rem;height:15.769rem;border-radius:50%;background:#09323b;transform:translate(-1.2102rem,1.6594rem) matrix(.981,-.1938,.1938,.981,0,0)}
+.sticker2__t{height:4.3rem;font:400 5.0107rem/.86 'Pacifico',cursive;color:var(--lime);white-space:nowrap;transform:translate(7.7013rem,5.0742rem) matrix(.9884,-.1518,.1518,.9884,0,0)}
+.sticker2__v{overflow:visible}
+.sticker2__v6{width:20.506rem;height:2.567rem;transform:translate(14.6985rem,10.4454rem) matrix(.9807,-.1955,.1955,.9807,0,0)}
+.sticker2__v7{width:24.738rem;height:3.704rem;transform:translate(36.7742rem,1.2244rem) matrix(-.9984,.0573,-.0573,-.9984,0,0)}
+.sticker2__v8{width:12.444rem;height:1.89rem;transform:translate(32.8469rem,1.0293rem) matrix(-.9949,.1008,-.1008,-.9949,0,0)}
 
 /* ---------- подвал ---------- */
 .footer{display:flex;align-items:center;justify-content:space-between;gap:4rem;height:6.5rem;margin-top:6rem;margin-bottom:5.84rem;width:143.3rem}
@@ -340,10 +351,13 @@ em{font-style:normal;color:var(--mint)}
   .get__list{width:auto;padding-bottom:4rem}
   .checks{width:auto}
   .get__line{width:auto;height:.2rem}
-  .get__buy{justify-content:space-between;padding:1.1rem 0}
-  .get__price{width:41.8rem;height:auto;padding:0;gap:2rem}
+  .get__buy{flex-direction:row;align-items:center;justify-content:space-between;width:auto;height:auto;padding:1.1rem 0}
+  .get .sticker{display:block}
+  .sticker2{display:none}
+  .get__price{display:flex;flex-direction:column;width:41.8rem;height:auto;padding:0;gap:2rem}
   .get__cap{width:14.4rem}
   .get__sum{flex-direction:row;align-items:center;gap:1rem;margin:0}
+  .get__btn{order:0;margin-top:0}
   .get__sum b{font-size:7rem}
   .get__btn{width:25.6rem;height:6.2rem;font-size:2rem;padding:0 3.3rem 0 4.4rem}
   .sticker{transform:scale(.8);transform-origin:100% 50%;margin:-2.3rem 0}
@@ -490,7 +504,6 @@ em{font-style:normal;color:var(--mint)}
   .get__list{padding:0}
   .checks{margin-top:2rem;font-size:1.6rem}
   .checks li{gap:.7rem}
-  .checks li:nth-child(n+4){align-items:center}
   .checks svg{width:2.21rem;height:2.21rem}
   .get__buy{flex-direction:column;align-items:stretch;padding:0;gap:2rem}
   .get__price{width:auto}
@@ -589,6 +602,92 @@ em{font-style:normal;color:var(--mint)}
   .guide__c1{left:-3rem;top:-5.3rem;width:38.3rem;height:39.3rem}
   .guide__c2{left:1.8rem;top:-.4rem;width:28.7rem;height:29.4rem}
   .guide__img img{left:2.6rem;top:1.7rem;width:30.2rem;height:25.85rem}
+}
+
+
+/* ================= попапы (макет v2): форма регистрации, методичка, «Спасибо» ================= */
+.modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:4rem 2rem;background:rgba(1,14,17,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.modal-open,html.modal-open body{overflow:hidden}
+.modal__box{position:relative;width:79rem;max-width:100%;margin:auto;padding:4rem;border-radius:5rem;border:.2rem solid transparent;overflow:hidden;box-shadow:0 3rem 8rem rgba(0,0,0,.5);
+  background:radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%) padding-box,
+             radial-gradient(70rem 90rem at 118% 85%,rgba(17,163,67,.2),transparent 62%) padding-box,
+             linear-gradient(#00272c,#00272c) padding-box,
+             linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
+.modal__x{position:absolute;right:2.1rem;top:2.3rem;z-index:2;width:4rem;height:4rem;display:grid;place-items:center;border-radius:50%;transition:opacity .2s,background .2s}
+.modal__x img{width:100%;height:100%}
+.modal__x:hover{background:rgba(255,255,255,.06)}
+.modal__t{position:relative;font:500 5.3rem/1.11 var(--serif);max-width:56.3rem}
+.modal__sub{position:relative;margin-top:2rem;font:500 2.4rem/1.375 var(--sans)}
+.mform{position:relative;display:flex;flex-direction:column;margin-top:4rem}
+.field{position:relative;display:flex;align-items:center;gap:2rem;height:9.5rem;padding:2rem 4rem;border:1px solid #b5e5e5;border-radius:10rem;background:#052c32;overflow:hidden;cursor:text;transition:background .25s,border-color .25s}
+.field+.field{margin-top:2rem}
+.field img{position:relative;z-index:1;width:5.3rem;height:5.3rem;flex:none;object-fit:contain}
+.field input{position:relative;z-index:1;flex:1;min-width:0;height:100%;border:0;background:none;outline:none;color:#fff;font:500 2.4rem/1.375 var(--sans)}
+.field input::placeholder{color:rgba(255,255,255,.5)}
+.field::after{content:"";position:absolute;left:1.4rem;top:-6rem;width:25.5rem;height:9.2rem;border-radius:50%;background:radial-gradient(closest-side,rgba(168,255,198,.9),rgba(17,163,67,.45) 60%,transparent);filter:blur(1.6rem);opacity:0;transition:opacity .35s;pointer-events:none}
+.field:hover,.field:focus-within{background:#0b3940}
+.field:hover::after{opacity:.35}
+.field:focus-within::after{opacity:.6}
+.field:focus-within{border-color:var(--lime)}
+.field.is-bad{border-color:#ff8a7a}
+.mform__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{display:flex;align-items:flex-start;gap:2rem;margin-top:4rem;font:500 2.4rem/1.375 var(--sans);cursor:pointer}
+.agree input{position:absolute;opacity:0;width:1px;height:1px}
+.agree__box{flex:none;display:grid;place-items:center;width:3.6rem;height:3.6rem;margin-top:.1rem;border-radius:.6rem;border:.2rem solid var(--lime);transition:background .2s}
+.agree__box img{width:1.72rem;height:1.52rem;opacity:0;transition:opacity .2s}
+.agree input:checked+.agree__box{background:var(--lime)}
+.agree input:checked+.agree__box img{opacity:1}
+.agree input:focus-visible+.agree__box{outline:.3rem solid var(--lime);outline-offset:.3rem}
+.agree__link{color:var(--mint);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.3rem;transition:text-decoration-color .2s}
+.agree__link:hover{text-decoration-color:currentColor}
+.mform__btn{align-self:flex-start;margin-top:4rem;height:7.4rem;padding:0 3rem;gap:1.3rem;border-radius:10rem}
+.mform__btn svg{width:2.4rem;height:2.4rem}
+.mform__btn:disabled{background:#4e4e4e;color:#272727;cursor:not-allowed}
+.mform__btn:disabled svg{transform:none}
+.mform__btn.is-sending{opacity:.7;pointer-events:none}
+.t-mob{display:none}
+.mform__safe{display:flex;align-items:center;gap:1rem;margin-top:1rem;font:500 1.7rem/1.375 var(--sans);color:#757575}
+.mform__safe img{width:1.85rem;height:1.85rem}
+.mform__err{margin-top:1.4rem;font:500 1.8rem/1.4 var(--sans);color:#ff9b8f}
+/* «Спасибо» */
+.modal__box--ok{width:61.1rem;min-height:66rem}
+.modal__box--ok .modal__sub{max-width:52.7rem}
+.modal__box--expert{background:linear-gradient(rgba(0,39,44,0) 76.8%,#00282d 97.5%) padding-box,url(../img/f/thanks-expert.webp) center/100% 100% no-repeat padding-box,radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%) padding-box,linear-gradient(#00272c,#00272c) padding-box,linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
+.modal__box--book{background:url(../img/f/thanks-book.webp) center/100% 100% no-repeat padding-box,radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%) padding-box,linear-gradient(#00272c,#00272c) padding-box,linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
+.modal__sub b.big{font-size:3.2rem;font-weight:700}
+.modal__sub b.big+span{font-weight:500}
+.modal__badge{position:absolute;left:1.8rem;top:42.8rem;width:22rem;height:22rem;border-radius:50%;background:linear-gradient(#a5f86f,#c5fb48);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;font:600 2.3rem/1.21 var(--sans)}
+.modal__badge b{font-size:3rem;font-weight:600}
+
+@media (max-width:1100px){
+  .modal__box{width:67.5rem}
+  .modal__box--ok{width:61.1rem}
+}
+@media (max-width:600px){
+  .modal{padding:2rem 1.65rem}
+  .modal__box{width:36rem;padding:5.8rem 2rem 2rem;border-radius:2rem}
+  .modal__x{width:2rem;height:2rem;right:2rem;top:2rem}
+  .modal__t{font-size:3rem;max-width:none}
+  .modal__sub{font-size:1.6rem}
+  .field{height:5.4rem;padding:1rem 2rem 1rem 1rem;gap:1rem;border-radius:2rem}
+  .field img{width:3.2rem;height:3.2rem}
+  .field input{font-size:max(1.6rem,16px)}
+  .agree{font-size:1.6rem}
+  .agree__box{width:1.9rem;height:1.9rem;border-radius:.3rem;border-width:.15rem}
+  .agree__box img{width:.92rem;height:.81rem}
+  .mform__btn{height:3.9rem;padding:0 2rem;font-size:1.6rem}
+  .mform__btn svg{width:1.6rem;height:1.6rem}
+  .t-full{display:none}
+  .t-mob{display:inline}
+  .mform__safe{font-size:1.6rem}
+  .mform__err{font-size:1.4rem}
+  .modal__box--ok{width:36rem;min-height:40.8rem;padding:4rem 2rem}
+  .modal__box--expert{background-image:linear-gradient(rgba(0,39,44,0) 76.8%,#00282d 97.5%),url(../img/f/thanks-expert-m.webp),radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%),linear-gradient(#00272c,#00272c),linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a)}
+  .modal__box--book{min-height:40.4rem;padding:4rem;background-image:url(../img/f/thanks-book-m.webp),radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%),linear-gradient(#00272c,#00272c),linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a)}
+  .modal__sub b.big{font-size:1.6rem}
+  .modal__box--book .modal__sub{font-size:1.6rem}
+  .modal__badge{left:2rem;top:27.5rem;width:11.9rem;height:11.9rem;font-size:max(1.24rem,12px)}
+  .modal__badge b{font-size:1.62rem}
 }
 
 @media (prefers-reduced-motion:reduce){

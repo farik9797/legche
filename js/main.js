@@ -33,6 +33,82 @@
   }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- попапы: форма регистрации / методичка → «Спасибо» ----------
+     Куда отправлять заявки: window.LEGCHE_FORM = { endpoint: 'https://…' } (POST JSON).
+     Пока адреса нет — заявка не отправляется, просто показывается «Спасибо» (демо). */
+  var openModal = null, lastTrigger = null, okTimer = null;
+  function showModal(id, trigger) {
+    var m = document.getElementById(id);
+    if (!m) return false;
+    if (openModal && openModal !== m) hideModal(true);
+    lastTrigger = trigger || lastTrigger;
+    m.hidden = false; openModal = m; doc.classList.add('modal-open');
+    var box = m.querySelector('.modal__box');
+    if (window.gsap && !reduce) {
+      gsap.fromTo(m, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power1.out' });
+      gsap.fromTo(box, { y: 30, scale: 0.97 }, { y: 0, scale: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform' });
+    }
+    var f = m.querySelector('input:not([type=checkbox]):not(.mform__hp)');
+    setTimeout(function () { (f || m.querySelector('.modal__x')).focus({ preventScroll: true }); }, 60);
+    return true;
+  }
+  function hideModal(silent) {
+    if (!openModal) return;
+    var m = openModal; openModal = null; clearTimeout(okTimer);
+    var done = function () { m.hidden = true; m.style.opacity = ''; m.style.visibility = ''; if (!openModal) doc.classList.remove('modal-open'); };
+    if (window.gsap && !reduce && !silent) gsap.to(m, { autoAlpha: 0, duration: 0.25, onComplete: done }); else done();
+    if (!silent && lastTrigger) lastTrigger.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-modal]');
+    if (t && showModal(t.dataset.modal, t)) { e.preventDefault(); return; }
+    if (openModal && (e.target === openModal || e.target.closest('.modal__x'))) hideModal();
+    if (e.target.closest('[data-terms]')) e.preventDefault(); /* текст соглашения пришлёт клиент */
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!openModal) return;
+    if (e.key === 'Escape') return hideModal();
+    if (e.key === 'Tab') { /* фокус не уходит из окна */
+      var els = openModal.querySelectorAll('button:not([disabled]), a[href], input:not(.mform__hp)');
+      var first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  document.querySelectorAll('.mform').forEach(function (form) {
+    var btn = form.querySelector('.mform__btn');
+    var name = form.elements.name, email = form.elements.email, agree = form.elements.agree;
+    function valid() { return name.value.trim().length > 1 && EMAIL.test(email.value.trim()) && agree.checked; }
+    form.addEventListener('input', function (e) {
+      btn.disabled = !valid();
+      if (e.target.closest('.field')) e.target.closest('.field').classList.remove('is-bad');
+    });
+    form.addEventListener('change', function () { btn.disabled = !valid(); });
+    email.addEventListener('blur', function () { if (email.value && !EMAIL.test(email.value.trim())) email.closest('.field').classList.add('is-bad'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!valid() || form.elements.website.value) return;
+      var data = { form: form.dataset.kind, name: name.value.trim(), email: email.value.trim(), phone: form.elements.phone.value.trim(), page: location.pathname, sent: new Date().toISOString() };
+      var cfg = window.LEGCHE_FORM || {};
+      var err = form.querySelector('.mform__err'); if (err) err.remove();
+      btn.classList.add('is-sending');
+      var req = cfg.endpoint
+        ? fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); })
+        : Promise.resolve(console.info('[Легче] демо-заявка, адрес отправки не задан:', data));
+      req.then(function () {
+        form.reset(); btn.disabled = true;
+        showModal(form.dataset.thanks);
+        okTimer = setTimeout(hideModal, 7000); /* в макете окно «Спасибо» закрывается само */
+      }).catch(function () {
+        var p = document.createElement('p'); p.className = 'mform__err'; p.setAttribute('role', 'alert');
+        p.textContent = 'Не получилось отправить. Попробуйте ещё раз через минуту.';
+        form.appendChild(p);
+      }).then(function () { btn.classList.remove('is-sending'); });
+    });
+  });
+
   if (!window.gsap || reduce) return;
 
   /* плавное появление блоков при прокрутке (GSAP ScrollTrigger) */
