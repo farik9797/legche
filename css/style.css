@@ -653,10 +653,12 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .mform__err{margin-top:1.4rem;font:500 1.8rem/1.4 var(--sans);color:#ff9b8f}
 /* «Спасибо» */
 .modal__box--ok{width:61.1rem;min-height:66rem}
-.modal__box--ok .modal__sub{max-width:52.7rem}
+.modal__box--ok{text-align:center}
+.modal__box--ok .modal__t{max-width:none}
+.modal__box--ok .modal__sub{max-width:52.7rem;margin-inline:auto}
 .modal__box--expert{background:linear-gradient(rgba(0,39,44,0) 76.8%,#00282d 97.5%) padding-box,url(../img/f/thanks-expert.webp) center/100% 100% no-repeat padding-box,radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%) padding-box,linear-gradient(#00272c,#00272c) padding-box,linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
 .modal__box--book{background:url(../img/f/thanks-book.webp) center/100% 100% no-repeat padding-box,radial-gradient(26rem 10rem at 66% -3%,rgba(130,245,165,.32),transparent 70%) padding-box,linear-gradient(#00272c,#00272c) padding-box,linear-gradient(145deg,#88c6cd,#2d5753 51.3%,#5ab47a) border-box}
-.modal__sub b.big{font-size:3.2rem;font-weight:700}
+.modal__sub b.big{font-size:3.2rem;font-weight:700;color:var(--mint)}
 .modal__sub b.big+span{font-weight:500}
 .modal__badge{position:absolute;left:1.8rem;top:42.8rem;width:22rem;height:22rem;border-radius:50%;background:linear-gradient(#a5f86f,#c5fb48);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-transform:uppercase;font:600 2.3rem/1.21 var(--sans)}
 .modal__badge b{font-size:3rem;font-weight:600}
