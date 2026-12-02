@@ -79,12 +79,12 @@
 
   var box = el('section', 'lc');
   box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-label', 'Помощник Евгения');
+  box.setAttribute('aria-label', 'Евгений Афанасьев');
   box.hidden = true;
   box.innerHTML =
     '<header class="lc-head">' +
       '<span class="lc-ava lc-ava--lg"><img src="' + AVATAR + '" alt=""></span>' +
-      '<div class="lc-head__t"><b>Помощник Евгения</b><span><i class="lc-dot lc-dot--inline"></i>Онлайн</span></div>' +
+      '<div class="lc-head__t"><b>Евгений Афанасьев</b><span><i class="lc-dot lc-dot--inline"></i>Онлайн</span></div>' +
       '<button type="button" class="lc-ico" data-act="min" aria-label="Свернуть чат"><i data-lucide="minus"></i></button>' +
       '<button type="button" class="lc-ico" data-act="close" aria-label="Закрыть чат"><i data-lucide="x"></i></button>' +
     '</header>' +
@@ -124,7 +124,7 @@
   }
   function typing() {
     var t = el('div', 'lc-msg lc-msg--bot lc-typing', '<i></i><i></i><i></i>');
-    t.setAttribute('aria-label', 'Помощник печатает');
+    t.setAttribute('aria-label', 'Евгений Афанасьев печатает');
     log.appendChild(t); scroll();
     return t;
   }
