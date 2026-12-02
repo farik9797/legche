@@ -61,8 +61,10 @@
     if (innerWidth <= 600) return; /* на телефоне окно и так по ширине экрана, высота прокручивается */
     var rem = parseFloat(getComputedStyle(doc).fontSize) || 10;
     var k = Math.min(1, 10 / rem);                                      /* не крупнее десктопного */
-    k = Math.min(k, (innerHeight - 40) / box.offsetHeight);             /* и помещается по высоте */
-    k = Math.max(k, 0.72);                                              /* но не мельче 72% */
+    var cs = getComputedStyle(box.parentNode);
+    var avail = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    k = Math.min(k, avail / box.offsetHeight);                          /* и помещается по высоте */
+    k = Math.max(k, 0.6);                                               /* но не мельче 60% */
     if (k < 0.995) box.style.zoom = String(k);
   }
   window.addEventListener('resize', function () { if (openModal) fitModal(openModal.querySelector('.modal__box')); });
