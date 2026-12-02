@@ -1,4 +1,4 @@
-/* Мини-чат «Помощник Евгения»: готовые сценарии, без ИИ и без сервера.
+/* Мини-чат «Евгений Афанасьев»: готовые сценарии и поиск по ключевым словам, без ИИ.
    Тексты — window.LEGCHE_CHAT (на сайте их отдаёт WordPress из раздела «Чат-консультант»),
    без него — значения ниже. Ссылка «Перейти к оплате» — LEGCHE_CHAT.payUrl
    (по умолчанию #price на странице интенсива). */
@@ -12,6 +12,7 @@
 
   var GREETING = CFG.greeting || 'Здравствуйте! 👋<br>Я помогу разобраться, как уменьшить вздутие за неделю и что вы получите за 990 ₽.';
   var ASK = CFG.ask || 'Что вас интересует?';
+  var CLARIFY = CFG.clarify || 'Уточните, что вас интересует:';
   var FALLBACK = CFG.fallback || 'Пока я отвечаю на частые вопросы. Выберите, что вас интересует:';
   var AFTER = CFG.after || 'Хотите участвовать?';
   var YES_BTN = CFG.yesBtn || 'Да, участвую за 990 ₽';
@@ -25,7 +26,8 @@
         'Интенсив подойдёт, если вы:<ul><li>замечаете вздутие после еды;</li><li>хотите разобраться в причинах;</li><li>стремитесь улучшить питание, а не исключать всё подряд.</li></ul>',
         'За 7 дней вы получите практические инструменты и понятный план действий.'
       ],
-      more: { label: 'Узнать больше о программе', go: 'program' }
+      more: { label: 'Узнать больше о программе', go: 'program' },
+      kw: ['подойдёт', 'подходит', 'для кого', 'кому', 'поможет', 'вздутие', 'вздувает', 'тяжесть', 'живот']
     },
     {
       id: 'program',
@@ -34,7 +36,8 @@
         'Программа на 7 дней, у каждого дня своя тема:<ol><li>Что происходит с пищеварением и почему вздувает</li><li>Как найти и исключить триггеры</li><li>Продукты-провокаторы и FODMAP</li><li>Как составить комфортное меню</li><li>Практика: анализ своего рациона</li><li>План питания на неделю</li><li>Ответы на вопросы от Евгения</li></ol>',
         'Внутри 3 урока, вебинар с Евгением, практика и ответы на вопросы. Бонусом месяц в приложении «Легче» без лимитов и FODMAP-методичка на 92 страницы.'
       ],
-      more: { label: 'Как работает приложение?', go: 'app' }
+      more: { label: 'Как работает приложение?', go: 'app' },
+      kw: ['программа', 'что входит', 'урок', 'вебинар', 'сколько дней', 'длится', 'методичка', 'бонус', 'что получу']
     },
     {
       id: 'app',
@@ -43,7 +46,8 @@
         'В «Легче» всего три шага:<ol><li>Сфотографируйте еду.</li><li>Отметьте самочувствие и через сколько стало хуже.</li><li>Спросите ИИ-помощника, что могло вызвать дискомфорт.</li></ol>',
         'Приложение ведёт дневник, сравнивает дни и подсказывает закономерности. Месяц без лимитов входит в участие за 990 ₽.'
       ],
-      more: { label: 'Нужно ли соблюдать диету?', go: 'diet' }
+      more: { label: 'Нужно ли соблюдать диету?', go: 'diet' },
+      kw: ['приложение', 'дневник', 'фото еды', 'как пользоваться', 'скачать', 'телефон', 'айфон', 'андроид']
     },
     {
       id: 'diet',
@@ -52,7 +56,8 @@
         'Строгая диета не нужна.',
         'На интенсиве вы найдёте продукты, после которых вздувает именно вас, и соберёте комфортное меню на неделю.'
       ],
-      more: { label: 'Кто такой Евгений Афанасьев?', go: 'expert' }
+      more: { label: 'Кто такой Евгений Афанасьев?', go: 'expert' },
+      kw: ['диета', 'ограничения', 'исключать', 'что есть', 'нельзя есть', 'голодать', 'меню']
     },
     {
       id: 'expert',
@@ -61,7 +66,18 @@
         'Евгений Афанасьев — практикующий клинический и интегративный нутрициолог с научным подходом, лектор и эксперт по здоровью.',
         '7 лет практики, 25+ лет опыта и больше 1 000 консультаций.'
       ],
-      more: { label: 'Подробнее об эксперте', href: 'https://aevgeniy.ru/' }
+      more: { label: 'Подробнее об эксперте', href: 'https://aevgeniy.ru/' },
+      kw: ['Евгений', 'Афанасьев', 'автор', 'эксперт', 'нутрициолог', 'кто ведёт', 'врач', 'опыт', 'образование']
+    },
+    {
+      id: 'price',
+      q: 'Сколько стоит участие?',
+      hidden: true,
+      a: [
+        'Участие в интенсиве стоит 990 ₽.',
+        'В эту цену входят 3 урока, вебинар с Евгением, практика и ответы на вопросы. Бонусом месяц в приложении «Легче» без лимитов и FODMAP-методичка на 92 страницы.'
+      ],
+      kw: ['цена', 'стоимость', 'сколько стоит', 'рублей', 'дорого']
     }
   ];
 
@@ -69,6 +85,38 @@
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function icons() { if (window.lucide) window.lucide.createIcons(); }
   function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  /* ---------- поиск по ключевым словам (поле «Ключевые слова» в админке) ----------
+     Слово ищется по началу: окончание (1–2 гласные, й, ь) отбрасывается, к основе можно
+     дописать до 3 букв — «стоимость» найдёт «стоимости». Фраза засчитывается, если в сообщении
+     есть все её слова; её вес — число слов. Ответ — вопрос(ы) с наибольшим весом. */
+  function norm(s) { return String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim(); }
+  function stem(w) { var s = w.replace(/[аеиоуыэюяйь]{1,2}$/, ''); return s.length >= 3 ? s : w; }
+  function wordHit(st, words) {
+    for (var i = 0; i < words.length; i++) if (words[i].indexOf(st) === 0 && words[i].length <= st.length + 3) return true;
+    return false;
+  }
+  var KW = SCENARIOS.map(function (s) {
+    return (s.kw || []).map(function (k) { return norm(k).split(' ').filter(Boolean).map(stem); })
+      .filter(function (p) { return p.length; });
+  });
+  function find(text) {
+    var words = norm(text).split(' ').filter(Boolean), best = 0, hits = [];
+    SCENARIOS.forEach(function (s, i) {
+      var score = 0;
+      KW[i].forEach(function (p) { if (p.every(function (st) { return wordHit(st, words); })) score += p.length; });
+      if (score > best) { best = score; hits = [s]; } else if (score && score === best) hits.push(s);
+    });
+    return hits.slice(0, 3);
+  }
+  /* непонятый вопрос → «Вопросы без ответа» в админке (только на сайте) */
+  function miss(text) {
+    var m = CFG.miss;
+    if (!m || !m.ajax || !window.fetch) return;
+    var fd = new FormData();
+    fd.append('action', 'lg_miss'); fd.append('nonce', m.nonce); fd.append('text', text); fd.append('page', location.pathname);
+    fetch(m.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).catch(function () {});
+  }
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- разметка ---------- */
@@ -156,9 +204,9 @@
     log.querySelectorAll('.lc-opts:not(.is-used), .lc-cta:not(.is-used)').forEach(function (n) { n.classList.add('is-used'); });
   }
 
-  function options() {
+  function options(list) {
     var w = el('div', 'lc-opts');
-    SCENARIOS.forEach(function (s) {
+    (list || SCENARIOS.filter(function (s) { return !s.hidden; })).forEach(function (s) {
       var b = el('button', 'lc-opt', '<span>' + s.q + '</span><i data-lucide="chevron-right"></i>');
       b.type = 'button';
       b.dataset.go = s.id;
@@ -196,21 +244,21 @@
     addNode(options());
   }
 
-  function run(id) {
+  function run(id, quiet) {
     var s = byId(id);
     if (!s) return;
     disableOld();
-    user(s.q);
+    if (!quiet) user(s.q);
     say(s.a, true);
     say([AFTER]);
     addNode(cta(s));
     awaitYes = true;
   }
 
-  function showList(text) {
+  function showList(text, list) {
     disableOld();
     say([text || ASK]);
-    addNode(options());
+    addNode(options(list));
   }
 
   /* ---------- финальный экран ---------- */
@@ -281,10 +329,9 @@
     var text = input.value.trim();
     if (!text) return;
     input.value = '';
-    var key = text.toLowerCase().replace(/\s+/g, ' ').replace(/[?!.]+$/, '');
-    var hit = SCENARIOS.filter(function (s) { return s.q.toLowerCase().replace(/\?$/, '') === key; })[0];
+    var plain = norm(text);
+    var hit = SCENARIOS.filter(function (s) { return norm(s.q) === plain; })[0];
     if (hit) return run(hit.id);
-    var plain = key.replace(/ё/g, 'е').replace(/[,.!?)(]+/g, ' ').replace(/\s+/g, ' ').trim();
     var asked = awaitYes;
     disableOld();
     user(text);
@@ -294,7 +341,11 @@
       return;
     }
     if (asked && NO.test(plain)) return showList('Хорошо. Если остались вопросы, выберите из списка:');
+    var found = find(text);
+    if (found.length === 1) return run(found[0].id, true);
+    if (found.length) return showList(CLARIFY, found);
     showList(FALLBACK);
+    miss(text);
   });
 
   document.addEventListener('keydown', function (e) {
