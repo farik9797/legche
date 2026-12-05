@@ -38,6 +38,7 @@ em{font-style:normal;color:var(--mint)}
 .btn:hover svg{transform:translateX(.5rem)}
 .btn--sm{height:6.6rem;padding:0 3rem;gap:1.3rem;font-size:1.8rem;border-radius:10rem}
 .btn--sm svg{width:2.4rem;height:2.4rem}
+.btn--pay:hover svg{transform:none}
 
 .card{background:var(--card);border-radius:2.6rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pill{border:.3rem solid transparent;background:linear-gradient(rgba(14,46,55,.85),rgba(14,46,55,.85)) padding-box,var(--stroke-pill) border-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 2rem/1.21 var(--sans)}
@@ -120,9 +121,9 @@ em{font-style:normal;color:var(--mint)}
 .bonus__s2{left:68.8rem;top:1.41rem;width:5.58rem;height:6.63rem;transform:rotate(-96.2deg)}
 
 /* ---------- эксперт ---------- */
-.expert{display:flex;height:53.4rem}
+.expert{display:flex;height:46.5rem}
 .expert__img{position:relative;flex:none;width:61.7rem;overflow:hidden}
-.expert__img img{position:absolute;left:-2.61rem;top:-.08rem;width:74.93rem;height:52.88rem}
+.expert__img img{position:absolute;left:-2.61rem;top:-6.9rem;width:74.93rem;height:52.88rem}
 .expert__img .expert__img-m{display:none}
 .expert__text{flex:1;min-width:0;padding:4rem}
 .expert .label{margin-bottom:1.2rem}
@@ -130,9 +131,6 @@ em{font-style:normal;color:var(--mint)}
 .stats{display:flex;gap:1rem;margin-top:4rem}
 .stat{white-space:nowrap;width:22.9rem;height:10.2rem;border-radius:10rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 2rem/1.21 var(--sans)}
 .stat b{font-size:2.7rem;font-weight:600}
-.more{display:inline-flex;align-items:center;gap:.8rem;margin-top:4rem;color:var(--mint);font:500 2rem/1.375 var(--sans);transition:opacity .2s}
-.more:hover{opacity:.8}
-.more img{width:2.9rem;height:2.9rem}
 
 /* ---------- что вы получите ---------- */
 .get-wrap{margin-top:6rem;width:143.3rem}
@@ -284,15 +282,17 @@ em{font-style:normal;color:var(--mint)}
 .incl__img img{position:absolute;left:-1.19rem;top:0;width:69.61rem;height:38.22rem;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 @media (min-width:1513px){.incl__img img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 93%,transparent)}}
 
-.guide-wrap{margin-top:6.55rem}
-.guide{display:flex;height:47.29rem;border:0;background:linear-gradient(240deg,#05262d,#063036)}
-.guide__img{position:relative;flex:none;width:61.7rem;order:-1;overflow:hidden}
-.guide__img img{position:absolute;left:4.8rem;top:2.69rem;width:52.1rem;height:44.6rem;object-fit:contain}
-.guide__c1{position:absolute;left:-5.23rem;top:-8.97rem;width:66.93rem;height:66.93rem;border-radius:50%;background:linear-gradient(160deg,#06373b 20%,rgba(6,55,59,0) 75%)}
-.guide__c2{position:absolute;left:3.16rem;top:-.57rem;width:50.14rem;height:50.14rem;border-radius:50%;background:linear-gradient(#104f47,rgba(16,79,71,0))}
-.guide__text{flex:1;padding:4rem;display:flex;flex-direction:column;align-items:flex-start}
-.guide__lead{width:67.9rem;margin-top:2rem}
-.guide .btn{margin-top:4rem}
+.video-wrap{margin-top:6.55rem}
+.video{display:flex;padding:2rem;border:0;border-radius:2.6rem;background:linear-gradient(240deg,#05262d,#063036)}
+.video__poster{position:relative;flex:none;width:46.7rem;height:38.6rem;border-radius:2rem;overflow:hidden}
+.video__poster img{width:100%;height:100%;object-fit:cover}
+.video__poster .video__play{position:absolute;left:50%;top:50%;width:7.2rem;height:7.2rem;transform:translate(-50%,-50%)}
+.video__text{flex:1;min-width:0;padding:4rem}
+.video__lead{margin-top:2rem}
+.vstats{display:flex;gap:1rem;margin-top:4rem}
+.vstat{display:flex;align-items:center;justify-content:center;gap:1rem;width:22.9rem;padding:2rem;border-radius:2rem}
+.vstat img{width:4.6rem;height:4.6rem;flex:none}
+.vstat b{display:block;font-size:2.7rem;font-weight:600}
 
 /* ================= планшет (кадр 834) ================= */
 @media (max-width:1100px){
@@ -344,7 +344,6 @@ em{font-style:normal;color:var(--mint)}
   .expert__text{order:-1;padding:4rem 0}
   .expert__lead{width:67.9rem}
   .stats{margin-left:1rem}
-  .more{align-self:center;margin-left:15rem}
   .expert__img{width:61.7rem;height:52.8rem;margin:0 auto}
   .expert__img img{left:-2.6rem;top:-.1rem}
 
@@ -421,11 +420,12 @@ em{font-style:normal;color:var(--mint)}
   .incl__list li:first-child{white-space:normal;padding-right:3.2rem}
   .incl__img{display:none}
 
-  .guide-wrap{margin-top:6rem}
-  .guide{flex-direction:column;height:auto}
-  .guide__text{padding:4rem}
-  .guide__lead{width:auto}
-  .guide__img{order:0;height:47.3rem;width:61.7rem}
+  .video-wrap{margin-top:6rem}
+  .video{flex-direction:column;gap:4rem;padding:4rem}
+  .video__poster{width:auto;height:59rem}
+  .video__text{padding:0}
+  .video .h2{width:50rem}
+  .vstat{flex:1;width:auto}
 }
 
 /* ================= телефон (кадр 393) ================= */
@@ -496,8 +496,6 @@ em{font-style:normal;color:var(--mint)}
   .stat{width:9.7rem;height:6.6rem;padding:1rem;font-size:1.4rem}
   .stat:last-child{width:13.9rem}
   .stat b{font-size:2rem}
-  .more{align-self:flex-start;margin-left:0;font-size:1.6rem;width:100%;justify-content:space-between;white-space:nowrap;gap:.4rem;letter-spacing:-.01em}
-  .more img{width:2.1rem;height:2.1rem}
   .expert__img{width:auto;height:41.4rem;margin:0 -2rem;overflow:hidden}
   .expert__img img{display:none}
   .expert__img .expert__img-m{display:block;left:-3.8rem;top:-2.4rem;width:56.13rem;height:43.83rem}
@@ -525,9 +523,9 @@ em{font-style:normal;color:var(--mint)}
   .footer .logo i{width:1.2rem;height:1.2rem;border-width:.3rem;top:.5rem}
 
   .has-mobbar{padding-bottom:8.7rem}
-  .mobbar{display:flex;align-items:center;min-height:8.7rem;position:fixed;left:0;right:0;bottom:0;z-index:80;justify-content:center;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(1,40,46,.9),rgba(1,40,46,0))}
-  .mobbar .btn{width:34.8rem;height:5.89rem;padding:0 3.3rem;gap:1.43rem;font-size:1.977rem;border-radius:11rem;justify-content:center}
-  .mobbar .btn svg{width:2.64rem;height:2.64rem}
+  .mobbar{display:flex;align-items:center;min-height:8.7rem;position:fixed;left:0;right:0;bottom:0;z-index:80;justify-content:space-between;padding:1rem 2rem calc(1rem + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(1,40,46,.9),rgba(1,40,46,0))}
+  .mobbar .btn{height:4.6rem;padding:1rem 1.6rem;gap:1.4rem;font-size:1.6rem;border-radius:11rem}
+  .mobbar .btn svg{width:2.6rem;height:2.6rem}
   .has-mobbar .lc-launch{bottom:calc(9.6rem + env(safe-area-inset-bottom));padding:6px;gap:0}
   .has-mobbar .lc-launch__t{display:none}
 
@@ -597,14 +595,15 @@ em{font-style:normal;color:var(--mint)}
   .incl__list{padding:0;gap:2rem}
   .incl__list li:first-child{padding-right:0}
 
-  .guide{border-radius:4rem}
-  .guide__text{padding:2rem}
-  .guide__lead{font-size:1.6rem}
-  .guide .btn{margin-top:2rem}
-  .guide__img{width:auto;height:27.8rem}
-  .guide__c1{left:-3rem;top:-5.3rem;width:38.3rem;height:39.3rem}
-  .guide__c2{left:1.8rem;top:-.4rem;width:28.7rem;height:29.4rem}
-  .guide__img img{left:2.6rem;top:1.7rem;width:30.2rem;height:25.85rem}
+  .video{gap:2rem;padding:2rem}
+  .video__poster{height:26.7rem}
+  .video__poster .video__play{width:5.2rem;height:5.2rem}
+  .video .h2{width:auto}
+  .video__lead{font-size:1.6rem}
+  .vstats{margin-top:2rem}
+  .vstat{flex-direction:column;padding:2rem 1rem;text-align:center;font-size:1.4rem}
+  .vstat img{width:4.3rem;height:4.3rem}
+  .vstat b{font-size:2rem}
 }
 
 

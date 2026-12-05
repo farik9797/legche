@@ -77,6 +77,8 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-modal]');
+    var pay = e.target.closest('[data-pay]'); /* ссылка на оплату из админки; пусто — к блоку цены */
+    if (pay && window.LEGCHE_CHAT && LEGCHE_CHAT.payUrl) pay.href = LEGCHE_CHAT.payUrl;
     if (t && showModal(t.dataset.modal, t)) { e.preventDefault(); return; }
     if (openModal && (e.target === openModal || e.target.closest('.modal__x'))) hideModal();
     if (e.target.closest('[data-terms]')) e.preventDefault(); /* текст соглашения пришлёт клиент */

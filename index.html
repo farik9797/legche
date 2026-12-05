@@ -17,6 +17,7 @@
   <symbol id="i-arrow" viewBox="0 0 35 35"><path d="M5.814 17.444H29.074M18.898 27.62L29.074 17.444L18.898 7.269" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 35 35"><path d="M27.4 27.4L17.445 17.445M17.445 17.445L7.49 7.49M17.445 17.445L27.4 7.49M17.445 17.445L7.49 27.4" fill="none" stroke="currentColor" stroke-width="2.907" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-burger" viewBox="0 0 46 46"><path d="M7.906 35.218H38.094M7.906 23.718H38.094M7.906 12.218H38.094" fill="none" stroke="currentColor" stroke-width="3.472" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path fill="none" d="M5 7H19V4C19 3.73478 18.8946 3.48043 18.7071 3.29289C18.5196 3.10536 18.2652 3 18 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5M3 5V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H20C20.2652 21 20.5196 20.8946 20.7071 20.7071C20.8946 20.5196 21 20.2652 21 20V16H18C17.4696 16 16.9609 15.7893 16.5858 15.4142C16.2107 15.0391 16 14.5304 16 14C16 13.4696 16.2107 12.9609 16.5858 12.5858C16.9609 12.2107 17.4696 12 18 12H21V8C21 7.73478 20.8946 7.48043 20.7071 7.29289C20.5196 7.10536 20.2652 7 20 7H5C4.46957 7 3.96086 6.78929 3.58579 6.41421C3.21071 6.03914 3 5.53043 3 5Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path fill="none" d="M19 7V4C19 3.73478 18.8946 3.48043 18.7071 3.29289C18.5196 3.10536 18.2652 3 18 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5C3 5.53043 3.21071 6.03914 3.58579 6.41421C3.96086 6.78929 4.46957 7 5 7H19ZM19 7H20C20.2652 7 20.5196 7.10536 20.7071 7.29289C20.8946 7.48043 21 7.73478 21 8V12M21 12H18C17.4696 12 16.9609 12.2107 16.5858 12.5858C16.2107 12.9609 16 13.4696 16 14C16 14.5304 16.2107 15.0391 16.5858 15.4142C16.9609 15.7893 17.4696 16 18 16H21C21.2652 16 21.5196 15.8946 21.7071 15.7071C21.8946 15.5196 22 15.2652 22 15V13C22 12.7348 21.8946 12.4804 21.7071 12.2929C21.5196 12.1054 21.2652 12 21 12Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path fill="none" d="M3 5V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H20C20.2652 21 20.5196 20.8946 20.7071 20.7071C20.8946 20.5196 21 20.2652 21 20V16" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 38 38"><circle cx="18.55" cy="18.55" r="18.55" fill="#00F6CE"/><path d="M10.141 18.405L16.34 23.915L26.672 12.895" fill="none" stroke="#031E24" stroke-width="3.808" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -42,6 +43,7 @@
   <div class="header__act">
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg><use href="#i-burger"/></svg></button>
     <a class="btn btn--sm header__btn" href="#price" data-modal="m-reg">Участвовать <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--sm btn--pay header__btn" href="#price" data-pay>Оплатить <svg><use href="#i-wallet"/></svg></a>
   </div>
 </header>
 
@@ -109,11 +111,10 @@
       <h2 class="h2">Евгений Афанасьев</h2>
       <p class="lead expert__lead">Практикующий клинический и интегративный нутрициолог с научным подходом, лектор и эксперт по здоровью.</p>
       <ul class="stats">
-        <li class="pill stat"><b>7 лет</b>практики</li>
-        <li class="pill stat"><b>25 лет</b>опыта</li>
-        <li class="pill stat"><b>1000 +</b>консультаций</li>
+        <li class="pill stat"><b>4 года</b>практики</li>
+        <li class="pill stat"><b>10 лет</b>опыта</li>
+        <li class="pill stat"><b>300 +</b>клиентов</li>
       </ul>
-      <a class="more" href="https://aevgeniy.ru/" target="_blank" rel="noopener">Подробнее об эксперте и его программах <img src="img/f/ico/ext.svg" width="29" height="29" alt=""></a>
     </div>
   </div>
 </section>
@@ -124,7 +125,7 @@
       <h2 class="h2">Что вы <em>получите</em><br>на интенсиве</h2>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>7 дней практики</li>
-        <li><svg><use href="#i-check"/></svg>3 урока вебинара</li>
+        <li><svg><use href="#i-check"/></svg>3 урока</li>
         <li><svg><use href="#i-check"/></svg>Поддержка и ответы на вопросы</li>
         <li><svg><use href="#i-check"/></svg>Месячная безлимитная подписка на «Легче»<br class="br-d br-t"> и «Методичка по FODMAP-диете с рецептами и этапами ввода»</li>
       </ul>
@@ -167,7 +168,8 @@
 </footer>
 
 <div class="mobbar">
-  <a class="btn" href="#price" data-modal="m-reg">Участвовать в интенсиве <svg><use href="#i-arrow"/></svg></a>
+  <a class="btn" href="#price" data-modal="m-reg">Участвовать <svg><use href="#i-arrow"/></svg></a>
+  <a class="btn btn--pay" href="#price" data-pay>Оплатить <svg><use href="#i-wallet"/></svg></a>
 </div>
 
 <div class="menu" id="menu" hidden>
