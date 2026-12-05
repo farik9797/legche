@@ -191,31 +191,40 @@
       <div class="ppay__head">
         <div><h2 class="modal__t ppay__t" id="m-pay-t">Оплата<br class="br-d"> <em>курса</em></h2>
         <p class="ppay__name">Как уменьшить вздутие за неделю</p></div>
-        <p class="ppay__price"><b>990 ₽</b><s>2990 ₽</s></p>
+        <p class="ppay__price"><b>990 ₽</b><s>2990₽</s></p>
       </div>
       <ul class="ppay__adv">
         <li><img src="img/f/ico/pay-fast.svg" width="39" height="52" alt="">Мгновенный доступ к программе</li>
         <li><img src="img/f/ico/pay-shield.svg" width="39" height="52" alt="">Безопасная программа и защита данных</li>
-        <li hidden><img src="img/f/ico/pay-support.svg" width="39" height="52" alt="">Поддержка 24/7</li><!-- показать, когда клиент подтвердит -->
+        <li><img src="img/f/ico/pay-support.svg" width="39" height="52" alt="">Поддержка 24/7</li>
       </ul>
-      <p class="ppay__bonus" hidden><img src="img/f/pay-bonus.webp" width="168" height="175" alt=""><span><b>Бонус</b>Готовые схемы питания в подарок</span></p><!-- показать, когда клиент подтвердит -->
+      <p class="ppay__bonus"><img src="img/f/pay-bonus.webp" width="168" height="175" alt=""><span><b>Бонус</b>Готовые схемы питания в подарок</span></p>
     </div>
-    <div class="ppay__go">
-      <div class="ppay__how">
-        <p class="ppay__how-t">Как проходит оплата</p>
-        <ol>
-          <li>Нажмите «Перейти к оплате», откроется защищённая страница платёжного сервиса.</li>
-          <li>Там выберите способ оплаты и введите данные карты. Наш сайт их не видит и не хранит.</li>
-        </ol>
+    <div class="ppay__go"><!-- поля карты для вида: без name, никуда не отправляются; кнопка ведёт на ссылку оплаты из админки -->
+      <div class="ppay__var">
+        <p class="ppay__lbl" id="ppay-lbl">Выберите способ оплаты</p>
+        <div class="ppay__methods" role="radiogroup" aria-labelledby="ppay-lbl">
+          <label class="ppay__opt ppay__opt--card"><input type="radio" name="pay-m" value="card" checked><img src="img/f/ico/pay-card.svg" width="40" height="40" alt=""><span>Банковская<br>карта</span><img class="ppay__sel" src="img/f/ico/pay-selected.svg" width="28" height="28" alt=""></label>
+          <label class="ppay__opt"><input type="radio" name="pay-m" value="sbp"><img src="img/f/ico/pay-sbp.svg" width="42" height="42" alt=""><span>СБП</span><img class="ppay__sel" src="img/f/ico/pay-selected.svg" width="28" height="28" alt=""></label>
+          <label class="ppay__opt"><input type="radio" name="pay-m" value="yoomoney"><img src="img/f/ico/pay-yoomoney.svg" width="42" height="42" alt=""><span>ЮMoney</span><img class="ppay__sel" src="img/f/ico/pay-selected.svg" width="28" height="28" alt=""></label>
+          <label class="ppay__opt"><input type="radio" name="pay-m" value="sberpay"><img src="img/f/ico/pay-sberpay.svg" width="42" height="42" alt=""><span>SberPay</span><img class="ppay__sel" src="img/f/ico/pay-selected.svg" width="28" height="28" alt=""></label>
+        </div>
+      </div>
+      <div class="ppay__card">
+        <label class="ppay__f"><span class="ppay__fl">Номер карты</span><span class="field ppay__in"><input inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234  5678  9012  3456"><span class="ppay__logos"><img src="img/f/pay-mir.webp" width="50" height="16" alt="МИР"><img src="img/f/pay-mastercard.webp" width="29" height="18" alt="Mastercard"></span></span></label>
+        <div class="ppay__row">
+          <label class="ppay__f ppay__f--exp"><span class="ppay__fl">Срок действия</span><span class="field ppay__in"><input inputmode="numeric" autocomplete="off" maxlength="7" placeholder="ММ / ГГ"></span></label>
+          <label class="ppay__f ppay__f--cvv"><span class="ppay__fl">CVV</span><span class="field ppay__in"><input type="password" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="***"><img src="img/f/ico/pay-question.svg" width="24" height="24" alt="" title="Три цифры на обороте карты"></span></label>
+        </div>
       </div>
       <div class="ppay__act">
-        <a class="btn ppay__btn" href="#price" data-pay>Перейти к оплате 990 ₽ <svg><use href="#i-arrow"/></svg></a>
-        <p class="ppay__safe"><img src="img/f/ico/pay-lock.svg" width="23" height="23" alt="">Оплата проходит на стороне платёжного сервиса</p>
+        <a class="btn ppay__btn" href="#price" data-pay>оплатить 990₽ <svg><use href="#i-arrow"/></svg></a>
+        <p class="ppay__safe"><img src="img/f/ico/pay-lock.svg" width="23" height="23" alt="">Ваши данные защищены по стандарту PCI DSS</p>
       </div>
       <ul class="ppay__trust">
         <li><img src="img/f/ico/pay-safe.svg" width="39" height="52" alt="">Безопасная<br>оплата</li>
         <li><img src="img/f/ico/pay-fast2.svg" width="39" height="52" alt="">Мгновенный<br>доступ</li>
-        <li hidden><img src="img/f/ico/pay-quality.svg" width="39" height="52" alt="">Гарантия<br>качества</li><!-- показать, когда клиент подтвердит -->
+        <li><img src="img/f/ico/pay-quality.svg" width="39" height="52" alt="">Гарантия<br>качества</li>
       </ul>
     </div>
   </div>
