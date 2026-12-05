@@ -76,9 +76,13 @@
     if (!silent && lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
   document.addEventListener('click', function (e) {
+    var pay = e.target.closest('[data-pay]'); /* ссылка на оплату из админки; пока её нет — форма заявки */
+    if (pay) {
+      var url = window.LEGCHE_CHAT && LEGCHE_CHAT.payUrl;
+      if (url && url.charAt(0) !== '#') pay.href = url; else { e.preventDefault(); showModal('m-reg', pay); }
+      return;
+    }
     var t = e.target.closest('[data-modal]');
-    var pay = e.target.closest('[data-pay]'); /* ссылка на оплату из админки; пусто — к блоку цены */
-    if (pay && window.LEGCHE_CHAT && LEGCHE_CHAT.payUrl) pay.href = LEGCHE_CHAT.payUrl;
     if (t && showModal(t.dataset.modal, t)) { e.preventDefault(); return; }
     if (openModal && (e.target === openModal || e.target.closest('.modal__x'))) hideModal();
     if (e.target.closest('[data-terms]')) e.preventDefault(); /* текст соглашения пришлёт клиент */
