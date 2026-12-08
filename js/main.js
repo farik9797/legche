@@ -131,7 +131,7 @@
       e.preventDefault();
       if (form.elements.website.value) return;
       if (!valid()) return markBad();
-      var data = { form: form.dataset.kind, name: name.value.trim(), email: email.value.trim(), phone: form.elements.phone.value.trim(), page: location.pathname, sent: new Date().toISOString() };
+      var data = { form: form.dataset.kind, name: name.value.trim(), email: email.value.trim(), phone: form.elements.phone.value.trim(), telegram: form.elements.telegram ? form.elements.telegram.value.trim() : '', messenger: form.elements.messenger ? form.elements.messenger.value : '', page: location.pathname, sent: new Date().toISOString() };
       var cfg = window.LEGCHE_FORM || {};
       var err = form.querySelector('.mform__err'); if (err) err.remove();
       btn.classList.add('is-sending');
@@ -139,7 +139,7 @@
       if (cfg.ajax) { /* WordPress: admin-ajax af_lead → письмо + раздел «Заявки» */
         var fd = new FormData();
         fd.append('action', 'af_lead'); fd.append('nonce', cfg.nonce); fd.append('form', data.form);
-        fd.append('contacts', JSON.stringify({ name: data.name, email: data.email, phone: data.phone }));
+        fd.append('contacts', JSON.stringify({ name: data.name, email: data.email, phone: data.phone, telegram: data.telegram, messenger: data.messenger }));
         fd.append('page', location.href);
         req = fetch(cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
           .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.success) throw new Error('lead'); });

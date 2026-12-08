@@ -636,6 +636,14 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .field:focus-within::after{opacity:.6}
 .field:focus-within{border-color:var(--lime)}
 .field.is-bad{border-color:#ff8a7a}
+.mess{margin-top:3rem}
+.mess__l{font:500 2.4rem/1.375 var(--sans)}
+.mess__opts{display:flex;gap:1.5rem;margin-top:1.5rem}
+.mess__opt{position:relative;display:flex;align-items:center;justify-content:center;min-width:17rem;height:6.4rem;padding:0 3rem;border:1px solid #b5e5e5;border-radius:10rem;background:#052c32;font:500 2.4rem/1 var(--sans);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.mess__opt input{position:absolute;opacity:0;width:1px;height:1px}
+.mess__opt:hover{background:#0b3940}
+.mess__opt:has(input:checked){border-color:var(--lime);background:#0b3940;color:var(--lime)}
+.mess__opt:has(input:focus-visible){outline:.3rem solid var(--lime);outline-offset:.3rem}
 .mform__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .agree{display:flex;align-items:flex-start;gap:2rem;margin-top:4rem;font:500 2.4rem/1.375 var(--sans);cursor:pointer}
 .agree input{position:absolute;opacity:0;width:1px;height:1px}
@@ -685,6 +693,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
   .field img{width:3.2rem;height:3.2rem}
   .field input{font-size:max(1.6rem,16px)}
   .agree{font-size:1.6rem}
+  .mess{margin-top:2rem}
+  .mess__l{font-size:1.6rem}
+  .mess__opts{gap:1rem;margin-top:1rem}
+  .mess__opt{flex:1;min-width:0;height:4.4rem;padding:0 1.5rem;font-size:1.6rem}
   .agree__box{width:1.9rem;height:1.9rem;border-radius:.3rem}
   .agree__box img{width:.92rem;height:.81rem}
   .mform__btn,.mform__btn:disabled{height:3.9rem;padding:0 2rem;gap:1.3rem;font-size:1.6rem}

@@ -238,6 +238,11 @@
       <label class="field"><img src="img/f/ico/p-user.svg" width="53" height="53" alt=""><input name="name" type="text" placeholder="Ваше имя" autocomplete="name" required aria-label="Ваше имя"></label>
       <label class="field"><img src="img/f/ico/p-email.svg" width="53" height="47" alt=""><input name="email" type="email" placeholder="Email" autocomplete="email" required aria-label="Email"></label>
       <label class="field"><img src="img/f/ico/p-phone.svg" width="53" height="53" alt=""><input name="phone" type="tel" placeholder="Телефон (необязательно)" autocomplete="tel" aria-label="Телефон, необязательно"></label>
+      <label class="field"><img src="img/f/ico/p-telegram.svg" width="53" height="53" alt=""><input name="telegram" type="text" placeholder="Логин Telegram (необязательно)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Логин Telegram, необязательно"></label>
+      <div class="mess" role="radiogroup" aria-labelledby="mess-l">
+        <p class="mess__l" id="mess-l" data-edit="reg_mess" data-label="Вопрос про мессенджер">Удобный мессенджер для общения</p>
+        <div class="mess__opts"><label class="mess__opt"><input type="radio" name="messenger" value="Telegram">Telegram</label><label class="mess__opt"><input type="radio" name="messenger" value="Max">Max</label></div>
+      </div>
       <input class="mform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="agree"><input type="checkbox" name="agree" required><span class="agree__box"><img src="img/f/ico/p-tick.svg" width="21" height="19" alt=""></span><span>Я соглашаюсь с условиями<br><a class="agree__link" href="#" data-terms>пользовательского соглашения</a></span></label>
       <button class="btn mform__btn" type="submit" disabled>Участвовать в интенсиве <svg><use href="#i-arrow"/></svg></button>
