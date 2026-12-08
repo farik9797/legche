@@ -286,6 +286,8 @@ em{font-style:normal;color:var(--mint)}
 .video{display:flex;padding:2rem;border:0;border-radius:2.6rem;background:linear-gradient(240deg,#05262d,#063036)}
 .video__poster{position:relative;flex:none;width:46.7rem;height:38.6rem;border-radius:2rem;overflow:hidden}
 .video__poster img{width:100%;height:100%;object-fit:cover}
+button.video__poster{display:block;padding:0;border:0;background:#000;cursor:pointer}
+.video__poster iframe{display:block;width:100%;height:100%;border:0}
 .video__poster .video__play{position:absolute;left:50%;top:50%;width:7.2rem;height:7.2rem;transform:translate(-50%,-50%)}
 .video__text{flex:1;min-width:0;padding:4rem}
 .video__lead{margin-top:2rem}

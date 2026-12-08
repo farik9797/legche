@@ -82,6 +82,16 @@
       if (url && url.charAt(0) !== '#') pay.href = url; else { e.preventDefault(); showModal('m-reg', pay); }
       return;
     }
+    var v = e.target.closest('[data-kinescope]'); /* плеер грузим только по клику, до этого — постер */
+    if (v) {
+      var f = document.createElement('iframe');
+      f.src = 'https://kinescope.io/embed/' + v.dataset.kinescope + '?autoplay=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; screen-wake-lock';
+      f.allowFullscreen = true; f.title = v.getAttribute('aria-label');
+      var box = document.createElement('div'); box.className = v.className; box.appendChild(f);
+      v.replaceWith(box);
+      return;
+    }
     var t = e.target.closest('[data-modal]');
     if (t && showModal(t.dataset.modal, t)) { e.preventDefault(); return; }
     if (openModal && (e.target === openModal || e.target.closest('.modal__x'))) hideModal();
